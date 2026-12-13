@@ -161,28 +161,61 @@
             animation: slideDown 0.4s ease-out;
         }
 
-        .component-note-hint {
-            margin-top: 8px;
-            padding: 10px 12px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 600;
-            line-height: 1.45;
+        .component-issue-panel {
+            background: #fff1f2;
+            border: 1.5px solid #fda4af;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideDown 0.25s ease-out;
+        }
+
+        .component-issue-panel-title {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #9f1239;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .component-issue-field {
+            margin-bottom: 12px;
             display: none;
         }
 
-        .component-note-hint.issue-active {
-            display: block;
-            background: #fff1f2;
-            border: 1px solid #fda4af;
-            color: #9f1239;
+        .component-issue-field:last-child {
+            margin-bottom: 0;
         }
 
-        .component-note-hint.normal-active {
-            display: block;
-            background: #ecfdf5;
-            border: 1px solid #6ee7b7;
-            color: #065f46;
+        .component-issue-field label {
+            color: #991b1b;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .component-issue-field input {
+            border: 1.5px solid #f87171 !important;
+            background: #ffffff !important;
+            color: #7f1d1d !important;
+            font-weight: 600;
+        }
+
+        .component-issue-field input:focus {
+            border-color: #dc2626 !important;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16) !important;
+        }
+
+        .optional-note-hint {
+            margin-top: 6px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            font-weight: 500;
         }
 
         .edit-banner {
@@ -198,17 +231,18 @@
         }
 
         .duration-preview {
-            background: #f0f9ff;
-            border: 1.5px dashed #38bdf8;
+            background: #fffdf7;
+            border: 1.5px dashed #d97706;
             padding: 14px 16px;
-            border-radius: 10px;
+            border-radius: 12px;
             margin-bottom: 20px;
-            font-size: 13px;
-            color: var(--blue-navy);
-            font-weight: 700;
+            font-size: 13.5px;
+            color: #1f2937;
+            font-weight: 500;
             display: flex;
             flex-direction: column;
             gap: 4px;
+            line-height: 1.55;
         }
 
         .fuel-summary-box {
@@ -356,6 +390,11 @@
             border: 1px solid #047857;
         }
 
+        .legend-dot.noted {
+            background: #f59e0b;
+            border: 1px solid #b45309;
+        }
+
         .legend-dot.outage-mark {
             background: #0284c7;
             border: 1px solid #0369a1;
@@ -455,6 +494,17 @@
 
         .cal-day-btn.cal-checked .cal-day-sub {
             color: #15803d;
+        }
+
+        .cal-day-btn.cal-noted {
+            background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+            border: 1.8px solid #d97706;
+            color: #78350f;
+        }
+
+        .cal-day-btn.cal-noted .cal-day-sub {
+            color: #b45309;
+            font-weight: 800;
         }
 
         .cal-day-btn.cal-outage-hit {
@@ -773,6 +823,12 @@
             box-shadow: 0 4px 15px rgba(30, 58, 138, 0.15);
         }
 
+        .history-card.noted-card {
+            border: 2px solid #d97706;
+            background: linear-gradient(180deg, #fffdf7 0%, #fffbeb 100%);
+            box-shadow: 0 5px 15px rgba(217, 119, 6, 0.12);
+        }
+
         .history-card.component-issue-card {
             border: 2px solid #dc2626;
             background: linear-gradient(180deg, #fffafa 0%, #fff1f2 100%);
@@ -784,10 +840,28 @@
             background: #f0f9ff;
         }
 
+        .history-card.outage-issue-card {
+            border: 2px solid #dc2626;
+            background: linear-gradient(180deg, #fffafa 0%, #fff1f2 100%);
+            box-shadow: 0 6px 18px rgba(220, 38, 38, 0.14);
+        }
+
         .badge-pemanasan {
             background: #e0f2fe;
             color: #0369a1;
             border: 1px solid #bae6fd;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-left: 6px;
+            display: inline-block;
+        }
+
+        .badge-noted {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #f59e0b;
             padding: 3px 10px;
             border-radius: 20px;
             font-size: 11px;
@@ -831,14 +905,205 @@
             display: inline-block;
         }
 
-        .history-card img { 
+        /* Wrapper Foto di Kartu Riwayat (Zoom + Download) */
+        .history-photo-wrap {
+            margin-top: 14px;
+            background: #f8fafc;
+            border: 1.5px solid var(--border-light);
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        .history-photo-preview-box {
+            position: relative;
+            cursor: zoom-in;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .history-card img.history-photo-img { 
+            width: 100%;
             max-width: 100%; 
             height: auto; 
             border-radius: 10px; 
-            margin-top: 16px; 
-            max-height: 220px; 
+            margin-top: 0;
+            max-height: 240px; 
             object-fit: contain;
-            border: 1.5px solid var(--border-light);
+            border: none;
+            display: block;
+            transition: transform 0.2s ease;
+        }
+
+        .history-photo-preview-box:hover img.history-photo-img {
+            transform: scale(1.015);
+        }
+
+        .photo-zoom-hint {
+            position: absolute;
+            right: 8px;
+            bottom: 8px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            backdrop-filter: blur(4px);
+            pointer-events: none;
+        }
+
+        .history-photo-toolbar {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-photo-action {
+            flex: 1;
+            min-width: 120px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid #93c5fd;
+            background: #eff6ff;
+            color: var(--blue-navy);
+            transition: all 0.18s ease;
+        }
+
+        .btn-photo-action:hover {
+            background: #dbeafe;
+        }
+
+        .btn-photo-action.download {
+            background: #ecfdf5;
+            color: #047857;
+            border-color: #6ee7b7;
+        }
+
+        .btn-photo-action.download:hover {
+            background: #d1fae5;
+        }
+
+        /* Modal Lightbox Zoom & Download */
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.92);
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            padding: 14px;
+            backdrop-filter: blur(6px);
+        }
+
+        .lightbox-overlay.open {
+            display: flex;
+        }
+
+        .lightbox-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 14px;
+            padding: 10px 14px;
+            color: #ffffff;
+        }
+
+        .lightbox-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+
+        .lightbox-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .lb-btn {
+            padding: 7px 11px;
+            border-radius: 8px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: #1e293b;
+            color: #f8fafc;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .lb-btn:hover {
+            background: #334155;
+        }
+
+        .lb-btn.download {
+            background: #059669;
+            border-color: #10b981;
+            color: #ffffff;
+        }
+
+        .lb-btn.download:hover {
+            background: #047857;
+        }
+
+        .lb-btn.close {
+            background: #dc2626;
+            border-color: #ef4444;
+            color: #ffffff;
+        }
+
+        .lb-btn.close:hover {
+            background: #b91c1c;
+        }
+
+        .lightbox-stage {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+            border-radius: 14px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            background: rgba(15, 23, 42, 0.55);
+            touch-action: none;
+        }
+
+        .lightbox-img {
+            max-width: 95%;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 8px;
+            user-select: none;
+            -webkit-user-drag: none;
+            cursor: grab;
+            transition: transform 0.08s ease-out;
+        }
+
+        .lightbox-img.dragging {
+            cursor: grabbing;
+            transition: none;
+        }
+
+        .lightbox-footer-hint {
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 11.5px;
+            margin-top: 8px;
         }
 
         .history-header { 
@@ -917,9 +1182,21 @@
             background: #fef2f2; 
             padding: 12px; 
             border-radius: 8px; 
-            margin-top: 14px; 
-            font-weight: 500; 
+            margin-top: 12px; 
+            font-weight: 600; 
             border: 1px solid #fecaca;
+            line-height: 1.55;
+        }
+
+        .catatan-opsional-text {
+            color: #92400e;
+            background: #fffbeb;
+            padding: 11px 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-weight: 500;
+            border: 1px solid #fcd34d;
+            line-height: 1.5;
         }
 
         .loading-text { 
@@ -971,7 +1248,7 @@
                 margin: 0 !important;
                 height: auto !important;
             }
-            .container { display: none !important; }
+            .container, .lightbox-overlay { display: none !important; }
             #printArea { display: block !important; width: 100% !important; }
             #printArea table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 8px; table-layout: fixed; }
             #printArea th, #printArea td {
@@ -1060,9 +1337,9 @@
             </div>
             <div class="form-group">
                 <label>Kondisi Aki</label>
-                <select id="chk_aki" onchange="handleComponentConditionChange('aki')" required>
+                <select id="chk_aki" onchange="handleComponentConditionChange()" required>
                     <option value="Normal" selected>Normal</option>
-                    <option value="Tidak normal / Drop">Tidak normal / Drop</option>
+                    <option value="Drop / Kendala">Drop / Kendala</option>
                 </select>
             </div>
         </div>
@@ -1070,17 +1347,38 @@
         <div class="row-group">
             <div class="form-group">
                 <label>Oli Mesin</label>
-                <select id="chk_oli" onchange="handleComponentConditionChange('oli')" required>
+                <select id="chk_oli" onchange="handleComponentConditionChange()" required>
                     <option value="Cukup & Bersih" selected>Cukup & Bersih</option>
-                    <option value="Kurang / Kotor">Kurang / Kotor</option>
+                    <option value="Kurang / Kendala">Kurang / Kendala</option>
                 </select>
             </div>
             <div class="form-group">
                 <label>Air Radiator</label>
-                <select id="chk_radiator" onchange="handleComponentConditionChange('radiator')" required>
-                    <option value="Penuh" selected>Penuh</option>
-                    <option value="Kurang">Kurang</option>
+                <select id="chk_radiator" onchange="handleComponentConditionChange()" required>
+                    <option value="Penuh / Cukup" selected>Penuh / Cukup</option>
+                    <option value="Setengah">Setengah</option>
+                    <option value="Habis / Kendala">Habis / Kendala</option>
                 </select>
+            </div>
+        </div>
+
+        <!-- PANEL CATATAN KHUSUS KENDALA PER ITEM -->
+        <div id="componentIssuePanel" class="component-issue-panel">
+            <div class="component-issue-panel-title">⚠️ Catatan Kendala Komponen (Wajib Diisi)</div>
+
+            <div id="field_note_aki" class="component-issue-field">
+                <label>🔋 Catatan Kendala Aki (Wajib)</label>
+                <input type="text" id="chk_note_aki" oninput="cacheComponentIssueInput('aki')" placeholder="Contoh: Tegangan aki drop 22.8 V, perlu charger / cek sel...">
+            </div>
+
+            <div id="field_note_oli" class="component-issue-field">
+                <label>🛢️ Catatan Kendala Oli Mesin (Wajib)</label>
+                <input type="text" id="chk_note_oli" oninput="cacheComponentIssueInput('oli')" placeholder="Contoh: Level oli di bawah batas MIN / terlihat rembes...">
+            </div>
+
+            <div id="field_note_radiator" class="component-issue-field">
+                <label>🌡️ Catatan Kendala Air Radiator (Wajib)</label>
+                <input type="text" id="chk_note_radiator" oninput="cacheComponentIssueInput('radiator')" placeholder="Contoh: Air radiator berkurang setengah / habis, perlu tambah coolant...">
             </div>
         </div>
 
@@ -1109,9 +1407,9 @@
         </div>
 
         <div class="form-group">
-            <label id="lblKeterangan">Keterangan / Kendala (Opsional)</label>
-            <textarea id="chk_keterangan" rows="3" oninput="syncManualNoteCache()" placeholder="Tuliskan kendala jika ada..."></textarea>
-            <div id="componentNoteHint" class="component-note-hint"></div>
+            <label id="lblKeterangan">Catatan Tambahan / Pemantauan (Opsional)</label>
+            <textarea id="chk_keterangan" rows="2" placeholder="Catatan umum (bersifat opsional & tidak terhitung sebagai kendala)..."></textarea>
+            <div class="optional-note-hint">ℹ️ Catatan di kolom ini bersifat opsional (tidak dihitung kendala) dan akan menandai tanggal di kalender dengan warna <strong>kuning/amber (Ada Catatan)</strong>.</div>
         </div>
 
         <div class="form-group">
@@ -1148,8 +1446,7 @@
         </div>
 
         <div class="duration-preview" id="out_durationPreview">
-            <span>⏱️ Estimasi Durasi Operasi Genset: -</span>
-            <span>⛽ Estimasi Pemakaian BBM (1 Liter/mnt): -</span>
+            <span>⛽ <strong>Catatan Konsumsi BBM:</strong> Estimasi pemakaian solar adalah <strong>1 menit = 1 Liter</strong>.</span>
         </div>
 
         <div class="form-group">
@@ -1163,8 +1460,15 @@
         </div>
 
         <div class="form-group">
-            <label>Catatan Kejadian / Kendala Saat Beban (Opsional)</label>
-            <textarea id="out_keterangan" rows="3" placeholder="Contoh: Beban stabil, suplai backup lancar..."></textarea>
+            <label>Catatan Kendala Saat Beban (Jika Ada)</label>
+            <textarea id="out_kendala" rows="2" placeholder="Contoh: Tegangan sempat turun, breaker manual agak seret..."></textarea>
+            <div class="optional-note-hint">🚨 Diisi <strong>hanya jika ada kendala</strong> saat pemadaman/operasi beban (akan ditandai merah di kalender &amp; laporan).</div>
+        </div>
+
+        <div class="form-group">
+            <label>Catatan Tambahan / Opsional</label>
+            <textarea id="out_keterangan" rows="2" placeholder="Contoh: Beban stabil, suplai backup lancar, selesai charging aki..."></textarea>
+            <div class="optional-note-hint">ℹ️ Bersifat opsional &amp; <strong>tidak masuk ke kendala</strong>.</div>
         </div>
 
         <button type="submit" id="btnSubmitOutage" class="btn-primary">⚡ Simpan Log Pemadaman</button>
@@ -1220,6 +1524,7 @@
 
         <div class="calendar-legend" id="calendarLegend">
             <span class="legend-item"><span class="legend-dot checked"></span> Sudah Dicek</span>
+            <span class="legend-item"><span class="legend-dot noted"></span> Ada Catatan</span>
             <span class="legend-item"><span class="legend-dot issue"></span> Ada Kendala</span>
             <span class="legend-item"><span class="legend-dot missed"></span> Kelewat Belum Dicek</span>
             <span class="legend-item"><span class="legend-dot upcoming"></span> Belum Berjalan</span>
@@ -1245,6 +1550,24 @@
     <div id="historyContainer">
         <p class="loading-text">Sedang memuat data riwayat...</p>
     </div>
+</div>
+
+<!-- MODAL LIGHTBOX ZOOM & DOWNLOAD FOTO -->
+<div class="lightbox-overlay" id="photoLightbox" onclick="handleLightboxBackdropClick(event)">
+    <div class="lightbox-topbar">
+        <div class="lightbox-title" id="lightboxTitle">🖼️ Bukti Foto</div>
+        <div class="lightbox-controls">
+            <button type="button" class="lb-btn" onclick="zoomLightbox(-0.5)">➖</button>
+            <button type="button" class="lb-btn" id="lightboxZoomLabel" onclick="resetLightboxZoom()">100%</button>
+            <button type="button" class="lb-btn" onclick="zoomLightbox(0.5)">➕</button>
+            <button type="button" class="lb-btn download" onclick="downloadCurrentLightboxPhoto()">⬇️ Simpan Foto</button>
+            <button type="button" class="lb-btn close" onclick="closePhotoLightbox()">✖ Tutup</button>
+        </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage" onwheel="handleLightboxWheel(event)">
+        <img id="lightboxImg" class="lightbox-img" alt="Preview Foto Zoom" ondblclick="toggleLightboxDoubleZoom()" onpointerdown="startLightboxDrag(event)" onpointermove="moveLightboxDrag(event)" onpointerup="endLightboxDrag()" onpointercancel="endLightboxDrag()">
+    </div>
+    <div class="lightbox-footer-hint">Klik 2x foto atau scroll untuk zoom • Geser saat di-zoom • Tekan ESC untuk menutup</div>
 </div>
 
 <div id="printArea">
@@ -1274,7 +1597,7 @@
                 <th>Radiator</th>
                 <th>BBM</th>
                 <th>Pemanasan</th>
-                <th>Keterangan</th>
+                <th>Keterangan / Kendala</th>
                 <th>Foto</th>
             </tr>
         </thead>
@@ -1292,7 +1615,7 @@
                     <th>Durasi Operasi</th>
                     <th>Estimasi BBM (1 L/mnt)</th>
                     <th>Status Transfer</th>
-                    <th>Keterangan</th>
+                    <th>Kendala &amp; Catatan</th>
                 </tr>
             </thead>
             <tbody id="printOutageTableBody"></tbody>
@@ -1318,137 +1641,347 @@
     let selectedFile = { chk: null };
     let editingRecord = { checklist: null, outage: null };
 
-    // --- DETEKSI STATUS KOMPONEN (AKI, OLI, RADIATOR) ---
+    // State Lightbox Zoom & Drag
+    let photoRegistry = {};
+    let lightboxState = {
+        src: '',
+        filename: 'foto-genset.jpg',
+        scale: 1,
+        translateX: 0,
+        translateY: 0,
+        dragging: false,
+        startX: 0,
+        startY: 0
+    };
+
+    function escapeHtmlAttr(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+    }
+
+    function openPhotoLightboxByKey(key) {
+        const entry = photoRegistry[key];
+        if (!entry || !entry.src) return;
+        openPhotoLightbox(entry.src, entry.title, entry.filename);
+    }
+
+    function openPhotoLightbox(src, title = 'Bukti Foto', filename = 'foto-genset.jpg') {
+        lightboxState.src = src;
+        lightboxState.filename = filename;
+        lightboxState.scale = 1;
+        lightboxState.translateX = 0;
+        lightboxState.translateY = 0;
+        lightboxState.dragging = false;
+
+        const img = document.getElementById('lightboxImg');
+        img.src = src;
+        img.classList.remove('dragging');
+        applyLightboxTransform();
+
+        document.getElementById('lightboxTitle').innerText = `🖼️ ${title}`;
+        document.getElementById('photoLightbox').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closePhotoLightbox() {
+        document.getElementById('photoLightbox').classList.remove('open');
+        document.body.style.overflow = '';
+        lightboxState.dragging = false;
+    }
+
+    function handleLightboxBackdropClick(e) {
+        if (e.target && e.target.id === 'photoLightbox') {
+            closePhotoLightbox();
+        }
+    }
+
+    function applyLightboxTransform() {
+        const img = document.getElementById('lightboxImg');
+        img.style.transform = `translate(${lightboxState.translateX}px, ${lightboxState.translateY}px) scale(${lightboxState.scale})`;
+        document.getElementById('lightboxZoomLabel').innerText = `${Math.round(lightboxState.scale * 100)}%`;
+    }
+
+    function zoomLightbox(delta) {
+        const nextScale = Math.min(4, Math.max(1, Number((lightboxState.scale + delta).toFixed(2))));
+        lightboxState.scale = nextScale;
+        if (nextScale === 1) {
+            lightboxState.translateX = 0;
+            lightboxState.translateY = 0;
+        }
+        applyLightboxTransform();
+    }
+
+    function resetLightboxZoom() {
+        lightboxState.scale = 1;
+        lightboxState.translateX = 0;
+        lightboxState.translateY = 0;
+        applyLightboxTransform();
+    }
+
+    function toggleLightboxDoubleZoom() {
+        if (lightboxState.scale > 1) {
+            resetLightboxZoom();
+        } else {
+            lightboxState.scale = 2;
+            applyLightboxTransform();
+        }
+    }
+
+    function handleLightboxWheel(e) {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.35 : -0.35;
+        zoomLightbox(delta);
+    }
+
+    function startLightboxDrag(e) {
+        if (lightboxState.scale <= 1) return;
+        lightboxState.dragging = true;
+        lightboxState.startX = e.clientX - lightboxState.translateX;
+        lightboxState.startY = e.clientY - lightboxState.translateY;
+        document.getElementById('lightboxImg').classList.add('dragging');
+    }
+
+    function moveLightboxDrag(e) {
+        if (!lightboxState.dragging) return;
+        lightboxState.translateX = e.clientX - lightboxState.startX;
+        lightboxState.translateY = e.clientY - lightboxState.startY;
+        applyLightboxTransform();
+    }
+
+    function endLightboxDrag() {
+        lightboxState.dragging = false;
+        document.getElementById('lightboxImg').classList.remove('dragging');
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && document.getElementById('photoLightbox').classList.contains('open')) {
+            closePhotoLightbox();
+        }
+    });
+
+    function downloadPhotoByKey(key) {
+        const entry = photoRegistry[key];
+        if (!entry || !entry.src) return;
+        downloadImageSource(entry.src, entry.filename);
+    }
+
+    function downloadCurrentLightboxPhoto() {
+        if (!lightboxState.src) return;
+        downloadImageSource(lightboxState.src, lightboxState.filename);
+    }
+
+    function downloadImageSource(src, filename = 'foto-genset.jpg') {
+        try {
+            if (String(src).startsWith('data:')) {
+                const a = document.createElement('a');
+                a.href = src;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                return;
+            }
+
+            fetch(src, { mode: 'cors' })
+                .then(res => {
+                    if (!res.ok) throw new Error('Network response not ok');
+                    return res.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(url), 1500);
+                })
+                .catch(() => {
+                    const a = document.createElement('a');
+                    a.href = src;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                });
+        } catch (err) {
+            window.open(src, '_blank', 'noopener,noreferrer');
+        }
+    }
+
     function isAkiIssueStatus(val) {
         const s = String(val || '').toLowerCase();
-        return s.includes('drop') || s.includes('tidak normal');
+        return s.includes('drop') || s.includes('kendala') || s.includes('tidak normal');
     }
 
     function isOliIssueStatus(val) {
         const s = String(val || '').toLowerCase();
-        return s.includes('kurang') || s.includes('kotor') || s.includes('tidak normal') || s.includes('bocor');
+        return s.includes('kurang') || s.includes('kendala') || s.includes('kotor') || s.includes('tidak normal') || s.includes('bocor');
     }
 
     function isRadiatorIssueStatus(val) {
         const s = String(val || '').toLowerCase();
-        return s.includes('kurang') || s.includes('kotor') || s.includes('tidak normal') || s.includes('bocor') || s.includes('panas');
+        return s.includes('setengah') || s.includes('habis') || s.includes('kendala') || s.includes('kurang') || s.includes('kotor') || s.includes('tidak normal') || s.includes('bocor');
     }
 
-    // --- DETEKSI POLA KALIMAT PER KOMPONEN ---
-    function matchesComponentNote(type, text) {
-        const str = String(text || '');
-        if (!str) return false;
-        if (type === 'aki') {
-            return /^\[?aki\]?\s*:/i.test(str) || /\baki\b.*\b(drop|lemah|tekor|tidak normal|rusak)\b|\bdrop\b.*\baki\b|\btegangan\b.*\b(aki|drop|v)\b/i.test(str);
-        }
-        if (type === 'oli') {
-            return /^\[?oli(\s*mesin)?\]?\s*:/i.test(str) || /\boli\b.*\b(kurang|kotor|hitam|rembes|bocor|tambah|ganti|tidak normal)\b/i.test(str);
-        }
-        if (type === 'radiator') {
-            return /^\[?(air\s*)?radiator\]?\s*:/i.test(str) || /\bradiator\b.*\b(kurang|kotor|berkarat|keruh|bocor|rembes|tambah|tidak normal)\b/i.test(str);
-        }
-        return false;
-    }
+    function parseKeteranganFields(rawText) {
+        const result = {
+            aki: '',
+            oli: '',
+            radiator: '',
+            optional: ''
+        };
+        const raw = String(rawText || '').trim();
+        if (!raw || raw === '-') return result;
 
-    function splitNoteSegments(text) {
-        const raw = String(text || '').trim();
-        if (!raw || raw === '-') return [];
-        return raw
-            .split(/\n+|;\s*|(?<=[.!?])\s+/)
+        const parts = raw
+            .split(/\s*\|\s*|\n+/)
             .map(s => s.trim())
             .filter(Boolean);
+
+        const optionalParts = [];
+
+        parts.forEach(part => {
+            let m;
+            if ((m = part.match(/^\[?aki\s*:\s*(.+?)\]?$/i))) {
+                result.aki = m[1].trim();
+            } else if ((m = part.match(/^\[?oli(?:\s*mesin)?\s*:\s*(.+?)\]?$/i))) {
+                result.oli = m[1].trim();
+            } else if ((m = part.match(/^\[?(?:air\s*)?radiator\s*:\s*(.+?)\]?$/i))) {
+                result.radiator = m[1].trim();
+            } else {
+                optionalParts.push(part);
+            }
+        });
+
+        result.optional = optionalParts.join(' | ');
+        return result;
     }
 
-    function extractComponentNotesFromText(text) {
-        const segments = splitNoteSegments(text);
-        const extracted = { aki: [], oli: [], radiator: [], general: [] };
+    function buildCombinedKeterangan({ akiBad, akiNote, oliBad, oliNote, radBad, radNote, optionalNote }) {
+        const segments = [];
+        if (akiBad && akiNote) segments.push(`[Aki: ${akiNote.trim()}]`);
+        if (oliBad && oliNote) segments.push(`[Oli: ${oliNote.trim()}]`);
+        if (radBad && radNote) segments.push(`[Radiator: ${radNote.trim()}]`);
+        const optClean = String(optionalNote || '').trim();
+        if (optClean && optClean !== '-') segments.push(optClean);
+        return segments.join(' | ');
+    }
 
-        segments.forEach(seg => {
-            if (matchesComponentNote('aki', seg)) {
-                extracted.aki.push(seg);
-            } else if (matchesComponentNote('oli', seg)) {
-                extracted.oli.push(seg);
-            } else if (matchesComponentNote('radiator', seg)) {
-                extracted.radiator.push(seg);
+    function parseOutageNotes(rawText) {
+        const raw = String(rawText || '').trim();
+        if (!raw || raw === '-') return { kendala: '', opsional: '' };
+
+        const parts = raw.split(/\s*\|\s*|\n+/).map(s => s.trim()).filter(Boolean);
+        const kendalaParts = [];
+        const opsionalParts = [];
+
+        parts.forEach(part => {
+            let m;
+            if ((m = part.match(/^\[?kendala\s*:\s*(.+?)\]?$/i))) {
+                kendalaParts.push(m[1].trim());
+            } else if ((m = part.match(/^\[?(?:catatan|opsional|catatan\s*tambahan)\s*:\s*(.+?)\]?$/i))) {
+                opsionalParts.push(m[1].trim());
             } else {
-                extracted.general.push(seg);
+                opsionalParts.push(part);
             }
         });
 
         return {
-            aki: extracted.aki.join('; '),
-            oli: extracted.oli.join('; '),
-            radiator: extracted.radiator.join('; '),
-            general: extracted.general.join('; ')
+            kendala: kendalaParts.join(' | '),
+            opsional: opsionalParts.join(' | ')
         };
     }
 
-    function stripComponentSentences(text, typesToStrip) {
-        const segments = splitNoteSegments(text);
-        if (segments.length === 0) return '';
-        const kept = segments.filter(seg => !typesToStrip.some(t => matchesComponentNote(t, seg)));
-        return kept.join('; ').trim();
+    function buildOutageKeterangan(kendalaText, opsionalText) {
+        const parts = [];
+        const k = String(kendalaText || '').trim();
+        const o = String(opsionalText || '').trim();
+        if (k && k !== '-') parts.push(`[Kendala: ${k}]`);
+        if (o && o !== '-') parts.push(`[Catatan: ${o}]`);
+        return parts.join(' | ');
     }
 
-    function mergeNoteParts(parts) {
-        const seen = new Set();
-        const result = [];
-        parts.forEach(p => {
-            const clean = String(p || '').trim();
-            if (clean && clean !== '-' && !seen.has(clean.toLowerCase())) {
-                seen.add(clean.toLowerCase());
-                result.push(clean);
-            }
-        });
-        return result.join('; ');
-    }
-
-    function syncManualNoteCache() {
-        const raw = document.getElementById('chk_keterangan').value.trim();
-        if (!raw || raw === '-') return;
-        const parsed = extractComponentNotesFromText(raw);
-        if (parsed.aki) lastComponentNotes.aki = parsed.aki;
-        if (parsed.oli) lastComponentNotes.oli = parsed.oli;
-        if (parsed.radiator) lastComponentNotes.radiator = parsed.radiator;
-    }
-
-    function getEffectiveChecklistNote(item) {
+    function getItemNoteBreakdown(item) {
         const akiBad = isAkiIssueStatus(item.aki);
         const oliBad = isOliIssueStatus(item.oli);
         const radBad = isRadiatorIssueStatus(item.radiator);
+        const parsed = parseKeteranganFields(item.keterangan);
 
-        let note = item.keterangan && item.keterangan.trim() !== '-' ? item.keterangan.trim() : '';
-        if (!note) return '';
-
-        const toStrip = [];
-        if (!akiBad) toStrip.push('aki');
-        if (!oliBad) toStrip.push('oli');
-        if (!radBad) toStrip.push('radiator');
-
-        if (toStrip.length > 0) {
-            note = stripComponentSentences(note, toStrip);
+        const issueNotes = [];
+        if (akiBad) {
+            issueNotes.push({
+                label: 'Aki',
+                status: item.aki,
+                note: parsed.aki || (!oliBad && !radBad && parsed.optional ? parsed.optional : '')
+            });
         }
-        return note;
+        if (oliBad) {
+            issueNotes.push({
+                label: 'Oli Mesin',
+                status: item.oli,
+                note: parsed.oli || (!akiBad && !radBad && parsed.optional ? parsed.optional : '')
+            });
+        }
+        if (radBad) {
+            issueNotes.push({
+                label: 'Air Radiator',
+                status: item.radiator,
+                note: parsed.radiator || (!akiBad && !oliBad && parsed.optional ? parsed.optional : '')
+            });
+        }
+
+        const usedOptionalAsLegacySingleIssue =
+            issueNotes.length === 1 &&
+            !parsed.aki &&
+            !parsed.oli &&
+            !parsed.radiator &&
+            Boolean(parsed.optional);
+
+        const optionalNote = usedOptionalAsLegacySingleIssue ? '' : parsed.optional;
+
+        return {
+            akiBad,
+            oliBad,
+            radBad,
+            hasComponentIssue: akiBad || oliBad || radBad,
+            hasOptionalNote: Boolean(optionalNote && optionalNote.trim() !== '' && optionalNote.trim() !== '-'),
+            issueNotes,
+            optionalNote
+        };
     }
 
     function hasIssueInChecklistItem(item) {
-        const note = getEffectiveChecklistNote(item);
-        return isAkiIssueStatus(item.aki) || isOliIssueStatus(item.oli) || isRadiatorIssueStatus(item.radiator) || (note !== '' && note !== '-');
+        return isAkiIssueStatus(item.aki) || isOliIssueStatus(item.oli) || isRadiatorIssueStatus(item.radiator);
+    }
+
+    function hasOptionalNoteInChecklistItem(item) {
+        return getItemNoteBreakdown(item).hasOptionalNote;
     }
 
     function hasIssueInOutageItem(item) {
         const transfer = String(item.statusTransfer || '').toLowerCase();
-        const note = item.keterangan && item.keterangan.trim() !== '-' ? item.keterangan.trim() : '';
-        return transfer.includes('kendala') || (note !== '' && note !== '-');
+        const parsed = parseOutageNotes(item.keterangan);
+        return transfer.includes('kendala') || Boolean(parsed.kendala);
     }
 
-    function handleComponentConditionChange(changedType = null) {
+    function cacheComponentIssueInput(type) {
+        if (type === 'aki') lastComponentNotes.aki = document.getElementById('chk_note_aki').value.trim();
+        else if (type === 'oli') lastComponentNotes.oli = document.getElementById('chk_note_oli').value.trim();
+        else if (type === 'radiator') lastComponentNotes.radiator = document.getElementById('chk_note_radiator').value.trim();
+    }
+
+    function handleComponentConditionChange() {
         const akiEl = document.getElementById('chk_aki');
         const oliEl = document.getElementById('chk_oli');
         const radEl = document.getElementById('chk_radiator');
-        const ketEl = document.getElementById('chk_keterangan');
-        const lblKet = document.getElementById('lblKeterangan');
-        const hintEl = document.getElementById('componentNoteHint');
 
         const akiBad = isAkiIssueStatus(akiEl.value);
         const oliBad = isOliIssueStatus(oliEl.value);
@@ -1458,78 +1991,32 @@
         oliEl.classList.toggle('select-component-issue', oliBad);
         radEl.classList.toggle('select-component-issue', radBad);
 
-        const currentRaw = ketEl.value.trim();
-        const parsedCurrent = extractComponentNotesFromText(currentRaw);
+        const panel = document.getElementById('componentIssuePanel');
+        const fieldAki = document.getElementById('field_note_aki');
+        const fieldOli = document.getElementById('field_note_oli');
+        const fieldRad = document.getElementById('field_note_radiator');
 
-        if (parsedCurrent.aki) lastComponentNotes.aki = parsedCurrent.aki;
-        if (parsedCurrent.oli) lastComponentNotes.oli = parsedCurrent.oli;
-        if (parsedCurrent.radiator) lastComponentNotes.radiator = parsedCurrent.radiator;
+        const inputAki = document.getElementById('chk_note_aki');
+        const inputOli = document.getElementById('chk_note_oli');
+        const inputRad = document.getElementById('chk_note_radiator');
 
-        const activeIssues = [];
-        if (akiBad) activeIssues.push('Aki');
-        if (oliBad) activeIssues.push('Oli Mesin');
-        if (radBad) activeIssues.push('Air Radiator');
+        fieldAki.style.display = akiBad ? 'block' : 'none';
+        fieldOli.style.display = oliBad ? 'block' : 'none';
+        fieldRad.style.display = radBad ? 'block' : 'none';
 
-        let cleanedNormalNotice = false;
-        const typesNowNormal = [];
-        if (!akiBad) typesNowNormal.push('aki');
-        if (!oliBad) typesNowNormal.push('oli');
-        if (!radBad) typesNowNormal.push('radiator');
+        if (akiBad && !inputAki.value.trim() && lastComponentNotes.aki) inputAki.value = lastComponentNotes.aki;
+        if (oliBad && !inputOli.value.trim() && lastComponentNotes.oli) inputOli.value = lastComponentNotes.oli;
+        if (radBad && !inputRad.value.trim() && lastComponentNotes.radiator) inputRad.value = lastComponentNotes.radiator;
 
-        let updatedText = currentRaw;
-
-        if (typesNowNormal.length > 0 && updatedText) {
-            const afterStrip = stripComponentSentences(updatedText, typesNowNormal);
-            if (afterStrip !== updatedText) {
-                cleanedNormalNotice = true;
-                updatedText = afterStrip;
-            }
-        }
-
-        const partsToAssemble = updatedText ? [updatedText] : [];
-        if (akiBad && !extractComponentNotesFromText(updatedText).aki && lastComponentNotes.aki) {
-            partsToAssemble.push(lastComponentNotes.aki);
-        }
-        if (oliBad && !extractComponentNotesFromText(updatedText).oli && lastComponentNotes.oli) {
-            partsToAssemble.push(lastComponentNotes.oli);
-        }
-        if (radBad && !extractComponentNotesFromText(updatedText).radiator && lastComponentNotes.radiator) {
-            partsToAssemble.push(lastComponentNotes.radiator);
-        }
-
-        ketEl.value = mergeNoteParts(partsToAssemble);
-
-        if (activeIssues.length > 0) {
-            lblKet.innerText = `Keterangan / Kendala (WAJIB DIISI: ${activeIssues.join(', ').toUpperCase()})`;
-
-            const examples = [];
-            if (akiBad) examples.push('Aki: drop tegangan 22.9 V');
-            if (oliBad) examples.push('Oli: level kurang di bawah batas MIN');
-            if (radBad) examples.push('Radiator: air reservoir berkurang');
-            ketEl.placeholder = `Wajib isi catatan detail (${examples.join('; ')})...`;
-
-            hintEl.className = 'component-note-hint issue-active';
-            hintEl.innerHTML = `⚠️ <strong>Status Tidak Normal (${activeIssues.join(', ')}):</strong> Wajib mengisi catatan kondisi komponen tersebut. Gunakan awalan seperti <code>Aki: ...</code>, <code>Oli: ...</code>, atau <code>Radiator: ...</code> agar catatan tetap tersimpan selama belum normal dan otomatis bersih saat sudah diperbaiki.`;
-        } else {
-            lblKet.innerText = 'Keterangan / Kendala (Opsional)';
-            ketEl.placeholder = 'Tuliskan kendala jika ada...';
-
-            if (cleanedNormalNotice) {
-                hintEl.className = 'component-note-hint normal-active';
-                hintEl.innerHTML = '✅ <strong>Kondisi Komponen Normal:</strong> Catatan kendala Aki/Oli/Radiator sebelumnya otomatis dibersihkan agar sinkron dengan status Normal.';
-            } else {
-                hintEl.className = 'component-note-hint';
-                hintEl.innerHTML = '';
-            }
-        }
+        panel.style.display = (akiBad || oliBad || radBad) ? 'block' : 'none';
     }
 
     function cleanCellText(val, fallback = '') {
         if (val === null || val === undefined) return fallback;
         let str = String(val).replace(/^'+/, '').trim();
         if (!str || str === 'undefined' || str === 'null') return fallback;
-        if (str.startsWith('data:image') || str.length > 80) {
-            return fallback || str.slice(0, 24) + '...';
+        if (str.startsWith('data:image') || str.length > 180) {
+            return fallback || str.slice(0, 48) + '...';
         }
         return str;
     }
@@ -1548,13 +2035,25 @@
             /^\d{4}-\d{1,2}-\d{1,2}$/.test(cleaned);
 
         if (looksLikeDate) {
-            if (/\bApr\b/i.test(cleaned) || /\b0?4[-/]\d{1,2}\b/.test(cleaned)) {
-                return '1/4';
-            }
+            if (/\bApr\b/i.test(cleaned) || /\b0?4[-/]\d{1,2}\b/.test(cleaned)) return '1/4';
             return '1/2';
         }
-
         return cleaned.length > 15 ? '1/2' : cleaned;
+    }
+
+    function mapLegacyDropdownValue(type, rawVal) {
+        const val = String(rawVal || '').trim();
+        if (type === 'aki') return isAkiIssueStatus(val) ? 'Drop / Kendala' : 'Normal';
+        if (type === 'oli') return isOliIssueStatus(val) ? 'Kurang / Kendala' : 'Cukup & Bersih';
+        if (type === 'radiator') {
+            const lower = val.toLowerCase();
+            if (lower.includes('setengah')) return 'Setengah';
+            if (lower.includes('habis') || lower.includes('kendala') || lower.includes('kurang') || lower.includes('tidak normal')) {
+                return 'Habis / Kendala';
+            }
+            return 'Penuh / Cukup';
+        }
+        return val;
     }
 
     function getLocalDateString(d = new Date()) {
@@ -1570,9 +2069,7 @@
 
     function getDefaultFilterForMonth(filterBulan) {
         const todayStr = getLocalDateString(new Date());
-        if (filterBulan && todayStr.startsWith(filterBulan)) {
-            return todayStr;
-        }
+        if (filterBulan && todayStr.startsWith(filterBulan)) return todayStr;
         return null;
     }
 
@@ -1607,11 +2104,7 @@
     }
 
     function selectCalendarDate(dateStr) {
-        if (selectedDateFilter === dateStr) {
-            selectedDateFilter = null;
-        } else {
-            selectedDateFilter = dateStr;
-        }
+        selectedDateFilter = (selectedDateFilter === dateStr) ? null : dateStr;
         renderCalendar();
         renderHistory();
     }
@@ -1666,34 +2159,34 @@
         }
 
         if (isOutage) {
-            // Kalender Pemadaman: terpisah total dari pengecekan harian; hanya menandai hari yang ada padaman
             legendEl.innerHTML = `
                 <span class="legend-item"><span class="legend-dot outage-mark"></span> Ada Pemadaman</span>
+                <span class="legend-item"><span class="legend-dot noted"></span> Ada Catatan</span>
                 <span class="legend-item"><span class="legend-dot issue"></span> Padam + Kendala</span>
                 <span class="legend-item"><span class="legend-dot upcoming"></span> Tidak Ada Padaman</span>
             `;
 
             const countByDate = new Map();
             const issueByDate = new Set();
+            const noteByDate = new Set();
 
             outageData.forEach(item => {
                 if (item.tanggal && item.tanggal.startsWith(filterBulan)) {
                     countByDate.set(item.tanggal, (countByDate.get(item.tanggal) || 0) + 1);
-                    if (hasIssueInOutageItem(item)) {
-                        issueByDate.add(item.tanggal);
-                    }
+                    if (hasIssueInOutageItem(item)) issueByDate.add(item.tanggal);
+                    const parsed = parseOutageNotes(item.keterangan);
+                    if (parsed.opsional) noteByDate.add(item.tanggal);
                 }
             });
 
-            let outageDaysCount = 0;
-            let outageEventsCount = 0;
-            let outageIssueDaysCount = 0;
+            let outageDaysCount = 0, outageEventsCount = 0, outageIssueDaysCount = 0;
 
             for (let day = 1; day <= totalDays; day++) {
                 const dd = String(day).padStart(2, '0');
                 const fullDate = `${year}-${String(month).padStart(2, '0')}-${dd}`;
                 const count = countByDate.get(fullDate) || 0;
                 const hasIssue = issueByDate.has(fullDate);
+                const hasNote = noteByDate.has(fullDate);
 
                 let statusClass = 'cal-future';
                 let subLabel = '•';
@@ -1701,21 +2194,18 @@
                 if (hasIssue) {
                     statusClass = 'cal-issue';
                     subLabel = count > 1 ? `⚡ ${count}x !` : '⚡ !';
-                    outageDaysCount++;
-                    outageEventsCount += count;
-                    outageIssueDaysCount++;
+                    outageDaysCount++; outageEventsCount += count; outageIssueDaysCount++;
+                } else if (count > 0 && hasNote) {
+                    statusClass = 'cal-noted';
+                    subLabel = count > 1 ? `⚡ ${count}x 📝` : '⚡ 📝';
+                    outageDaysCount++; outageEventsCount += count;
                 } else if (count > 0) {
                     statusClass = 'cal-outage-hit';
                     subLabel = count > 1 ? `⚡ ${count}x` : '⚡ Padam';
-                    outageDaysCount++;
-                    outageEventsCount += count;
-                } else {
-                    statusClass = 'cal-future';
-                    subLabel = '•';
+                    outageDaysCount++; outageEventsCount += count;
                 }
 
                 const isSelected = selectedDateFilter === fullDate ? 'cal-selected' : '';
-
                 grid.innerHTML += `
                     <button type="button" class="cal-day-btn ${statusClass} ${isSelected}" onclick="selectCalendarDate('${fullDate}')">
                         <span class="cal-day-num">${day}</span>
@@ -1731,23 +2221,28 @@
                 btnShowAll.classList.remove('active-pill');
                 btnShowAll.innerText = '🗓️ Tampilkan Semua';
                 const selCount = countByDate.get(selectedDateFilter) || 0;
-                const selStatusTag = selCount > 0
-                    ? (issueByDate.has(selectedDateFilter)
-                        ? ' • <span style="color:#b91c1c;font-weight:800;">⚡ Ada Pemadaman & Kendala</span>'
-                        : ' • <span style="color:#0369a1;font-weight:800;">⚡ Ada Pemadaman</span>')
-                    : ' • <span style="color:#64748b;">Tidak ada catatan pemadaman</span>';
+                let selStatusTag = ' • <span style="color:#64748b;">Tidak ada catatan pemadaman</span>';
+                if (selCount > 0) {
+                    if (issueByDate.has(selectedDateFilter)) {
+                        selStatusTag = ' • <span style="color:#b91c1c;font-weight:800;">⚡ Ada Pemadaman & Kendala</span>';
+                    } else if (noteByDate.has(selectedDateFilter)) {
+                        selStatusTag = ' • <span style="color:#b45309;font-weight:800;">⚡ Ada Pemadaman & Catatan</span>';
+                    } else {
+                        selStatusTag = ' • <span style="color:#0369a1;font-weight:800;">⚡ Ada Pemadaman</span>';
+                    }
+                }
                 selectedBanner.innerHTML = `📌 Tanggal dipilih: <strong>${formatReadableDate(selectedDateFilter)}</strong>${selStatusTag}`;
             } else {
                 btnShowAll.classList.add('active-pill');
                 btnShowAll.innerText = '📅 Mode Per Tanggal';
-                selectedBanner.innerHTML = `⚡ Menampilkan <strong>semua log pemadaman</strong> bulan <strong>${monthName}</strong>. Tanda ⚡ menandakan tanggal dengan kejadian pemadaman.`;
+                selectedBanner.innerHTML = `⚡ Menampilkan <strong>semua log pemadaman</strong> bulan <strong>${monthName}</strong>. Kuning = ada catatan opsional, merah = ada kendala.`;
             }
             return;
         }
 
-        // Kalender Pengecekan Harian
         legendEl.innerHTML = `
             <span class="legend-item"><span class="legend-dot checked"></span> Sudah Dicek</span>
+            <span class="legend-item"><span class="legend-dot noted"></span> Ada Catatan</span>
             <span class="legend-item"><span class="legend-dot issue"></span> Ada Kendala</span>
             <span class="legend-item"><span class="legend-dot missed"></span> Kelewat Belum Dicek</span>
             <span class="legend-item"><span class="legend-dot upcoming"></span> Belum Berjalan</span>
@@ -1755,25 +2250,24 @@
 
         const countByDate = new Map();
         const issueByDate = new Set();
+        const noteByDate = new Set();
 
         checklistData.forEach(item => {
             if (item.tanggal && item.tanggal.startsWith(filterBulan)) {
                 countByDate.set(item.tanggal, (countByDate.get(item.tanggal) || 0) + 1);
-                if (hasIssueInChecklistItem(item)) {
-                    issueByDate.add(item.tanggal);
-                }
+                if (hasIssueInChecklistItem(item)) issueByDate.add(item.tanggal);
+                if (hasOptionalNoteInChecklistItem(item)) noteByDate.add(item.tanggal);
             }
         });
 
-        let checkedDaysCount = 0;
-        let issueDaysCount = 0;
-        let missedDaysCount = 0;
+        let checkedDaysCount = 0, notedDaysCount = 0, issueDaysCount = 0, missedDaysCount = 0;
 
         for (let day = 1; day <= totalDays; day++) {
             const dd = String(day).padStart(2, '0');
             const fullDate = `${year}-${String(month).padStart(2, '0')}-${dd}`;
             const count = countByDate.get(fullDate) || 0;
             const hasIssue = issueByDate.has(fullDate);
+            const hasNote = noteByDate.has(fullDate);
 
             let statusClass = 'cal-future';
             let subLabel = '•';
@@ -1782,6 +2276,11 @@
                 statusClass = 'cal-issue';
                 subLabel = '! Kendala';
                 issueDaysCount++;
+                checkedDaysCount++;
+            } else if (count > 0 && hasNote) {
+                statusClass = 'cal-noted';
+                subLabel = '📝 Catatan';
+                notedDaysCount++;
                 checkedDaysCount++;
             } else if (count > 0) {
                 statusClass = 'cal-checked';
@@ -1794,13 +2293,9 @@
             } else if (fullDate === todayStr) {
                 statusClass = 'cal-today-pending';
                 subLabel = 'Kini';
-            } else {
-                statusClass = 'cal-future';
-                subLabel = '•';
             }
 
             const isSelected = selectedDateFilter === fullDate ? 'cal-selected' : '';
-
             grid.innerHTML += `
                 <button type="button" class="cal-day-btn ${statusClass} ${isSelected}" onclick="selectCalendarDate('${fullDate}')">
                     <span class="cal-day-num">${day}</span>
@@ -1810,21 +2305,21 @@
         }
 
         monthTitle.innerText = `📅 Kalender Pengecekan — ${monthName}`;
-        summaryText.innerText = `Dicek: ${checkedDaysCount} hr • Kendala: ${issueDaysCount} hr • Kelewat: ${missedDaysCount} hr`;
+        summaryText.innerText = `Dicek: ${checkedDaysCount} hr • Catatan: ${notedDaysCount} hr • Kendala: ${issueDaysCount} hr • Kelewat: ${missedDaysCount} hr`;
 
         if (selectedDateFilter) {
             btnShowAll.classList.remove('active-pill');
             btnShowAll.innerText = '🗓️ Tampilkan Semua';
             const selCount = countByDate.get(selectedDateFilter) || 0;
-            const selIssueTag = issueByDate.has(selectedDateFilter)
-                ? ' • <span style="color:#b91c1c;font-weight:800;">⚠️ Ada Kendala</span>'
-                : '';
+            let extraTags = '';
+            if (issueByDate.has(selectedDateFilter)) extraTags += ' • <span style="color:#b91c1c;font-weight:800;">⚠️ Ada Kendala Komponen</span>';
+            if (noteByDate.has(selectedDateFilter)) extraTags += ' • <span style="color:#b45309;font-weight:800;">📝 Ada Catatan</span>';
             const isTodayTag = selectedDateFilter === todayStr ? ' (Hari Ini)' : '';
-            selectedBanner.innerHTML = `📌 Riwayat tanggal: <strong>${formatReadableDate(selectedDateFilter)}</strong>${isTodayTag} • <strong>${selCount}</strong> catatan${selIssueTag}`;
+            selectedBanner.innerHTML = `📌 Riwayat tanggal: <strong>${formatReadableDate(selectedDateFilter)}</strong>${isTodayTag} • <strong>${selCount}</strong> catatan${extraTags}`;
         } else {
             btnShowAll.classList.add('active-pill');
             btnShowAll.innerText = '📅 Mode Per Tanggal';
-            selectedBanner.innerHTML = `🗓️ Menampilkan <strong>semua riwayat</strong> bulan <strong>${monthName}</strong>. Tanggal merah menandakan ada kendala.`;
+            selectedBanner.innerHTML = `🗓️ Menampilkan <strong>semua riwayat</strong> bulan <strong>${monthName}</strong>. Kuning = ada catatan opsional, merah = ada kendala komponen.`;
         }
     }
 
@@ -1841,9 +2336,7 @@
         const start = new Date(`${tanggal}T${jamPadam}:00`);
         let end = new Date(`${tanggal}T${jamNyala}:00`);
         if (isNaN(start) || isNaN(end)) return null;
-        if (end < start) {
-            end.setDate(end.getDate() + 1);
-        }
+        if (end < start) end.setDate(end.getDate() + 1);
         const diffMins = Math.round((end - start) / 60000);
         return diffMins >= 0 ? diffMins : null;
     }
@@ -1854,10 +2347,7 @@
         if (isNaN(num)) return String(mins);
         const jam = Math.floor(num / 60);
         const menit = num % 60;
-        if (jam > 0) {
-            return `${num} mnt (${jam}j ${menit}m)`;
-        }
-        return `${num} mnt`;
+        return jam > 0 ? `${num} mnt (${jam}j ${menit}m)` : `${num} mnt`;
     }
 
     function formatFuelEstimateText(mins) {
@@ -1868,37 +2358,25 @@
     }
 
     function calculateMonthlyFuelSummary(filterBulan) {
-        let outageMins = 0;
-        let warmupMins = 0;
+        let outageMins = 0, warmupMins = 0;
 
         outageData
             .filter(item => item.tanggal && item.tanggal.startsWith(filterBulan))
             .forEach(item => {
                 const computed = computeDurationMinutes(item.tanggal, item.jamPadam, item.jamNyala);
                 const raw = computed !== null ? computed : Number(item.durasiMenit);
-                if (!isNaN(raw) && raw > 0) {
-                    outageMins += raw;
-                }
+                if (!isNaN(raw) && raw > 0) outageMins += raw;
             });
 
         checklistData
             .filter(item => item.tanggal && item.tanggal.startsWith(filterBulan) && item.pemanasan === 'Iya')
             .forEach(item => {
                 const raw = Number(item.waktu);
-                if (!isNaN(raw) && raw > 0) {
-                    warmupMins += raw;
-                }
+                if (!isNaN(raw) && raw > 0) warmupMins += raw;
             });
 
         const totalMins = outageMins + warmupMins;
-        return {
-            outageMins,
-            outageFuel: outageMins,
-            warmupMins,
-            warmupFuel: warmupMins,
-            totalMins,
-            totalFuel: totalMins
-        };
+        return { outageMins, outageFuel: outageMins, warmupMins, warmupFuel: warmupMins, totalMins, totalFuel: totalMins };
     }
 
     function updateFuelSummaryUI() {
@@ -1923,13 +2401,12 @@
         const el = document.getElementById('out_durationPreview');
         if (mins !== null) {
             el.innerHTML = `
-                <span>⏱️ Durasi Operasi Genset: ${formatDurationText(mins)}</span>
-                <span>⛽ Estimasi Pemakaian BBM (1 Liter/mnt): <strong>${formatFuelEstimateText(mins)}</strong></span>
+                <span>⛽ <strong>Catatan Konsumsi BBM:</strong> Estimasi pemakaian solar adalah <strong>1 menit = 1 Liter</strong>.</span>
+                <span style="font-size:12.5px; color:#92400e;">⏱️ Durasi: <strong>${formatDurationText(mins)}</strong> • Estimasi BBM: <strong>${formatFuelEstimateText(mins)}</strong></span>
             `;
         } else {
             el.innerHTML = `
-                <span>⏱️ Estimasi Durasi Operasi Genset: - (isi jam padam & jam nyala)</span>
-                <span>⛽ Estimasi Pemakaian BBM (1 Liter/mnt): -</span>
+                <span>⛽ <strong>Catatan Konsumsi BBM:</strong> Estimasi pemakaian solar adalah <strong>1 menit = 1 Liter</strong>.</span>
             `;
         }
     }
@@ -1986,20 +2463,12 @@
         const val = document.getElementById('chk_pemanasan').value;
         const waktuInput = document.getElementById('chk_waktu');
         document.getElementById('chk_waktuGroup').style.display = val === 'Iya' ? 'block' : 'none';
-        if (val === 'Tidak') {
-            waktuInput.value = '-';
-        } else if (waktuInput.value === '-') {
-            waktuInput.value = '';
-        }
+        if (val === 'Tidak') waktuInput.value = '-';
+        else if (waktuInput.value === '-') waktuInput.value = '';
     }
 
-    function triggerCamera(prefix) {
-        document.getElementById(`${prefix}_fotoKamera`).click();
-    }
-
-    function triggerGallery(prefix) {
-        document.getElementById(`${prefix}_fotoGaleri`).click();
-    }
+    function triggerCamera(prefix) { document.getElementById(`${prefix}_fotoKamera`).click(); }
+    function triggerGallery(prefix) { document.getElementById(`${prefix}_fotoGaleri`).click(); }
 
     function handleFileSelect(input, prefix) {
         if (input.files && input.files[0]) {
@@ -2037,9 +2506,15 @@
         document.getElementById('chk_amf').value = 'Manual';
         document.getElementById('chk_aki').value = 'Normal';
         document.getElementById('chk_oli').value = 'Cukup & Bersih';
-        document.getElementById('chk_radiator').value = 'Penuh';
+        document.getElementById('chk_radiator').value = 'Penuh / Cukup';
         document.getElementById('chk_bbm').value = '1/2';
         document.getElementById('chk_pemanasan').value = 'Tidak';
+
+        document.getElementById('chk_note_aki').value = '';
+        document.getElementById('chk_note_oli').value = '';
+        document.getElementById('chk_note_radiator').value = '';
+        document.getElementById('chk_keterangan').value = '';
+
         toggleWaktu();
         handleComponentConditionChange();
 
@@ -2051,9 +2526,7 @@
 
         document.getElementById('btnSubmitChecklist').innerText = "🚀 Simpan Checklist ke Server";
         document.getElementById('btnCancelEditChecklist').style.display = "none";
-        if (currentMode === 'checklist') {
-            document.getElementById('editBanner').style.display = "none";
-        }
+        if (currentMode === 'checklist') document.getElementById('editBanner').style.display = "none";
     }
 
     function resetOutageForm() {
@@ -2064,22 +2537,18 @@
         document.getElementById('out_jamPadam').value = getCurrentTimeString(now);
         document.getElementById('out_jamNyala').value = '';
         document.getElementById('out_statusTransfer').value = 'Start & Transfer Manual';
+        document.getElementById('out_kendala').value = '';
+        document.getElementById('out_keterangan').value = '';
         updateOutageDurationPreview();
 
         document.getElementById('btnSubmitOutage').innerText = "⚡ Simpan Log Pemadaman";
         document.getElementById('btnCancelEditOutage').style.display = "none";
-        if (currentMode === 'outage') {
-            document.getElementById('editBanner').style.display = "none";
-        }
+        if (currentMode === 'outage') document.getElementById('editBanner').style.display = "none";
     }
 
     function cancelEditMode(type) {
-        if (type === 'checklist') {
-            resetChecklistForm();
-            cekKendalaAktif();
-        } else {
-            resetOutageForm();
-        }
+        if (type === 'checklist') { resetChecklistForm(); cekKendalaAktif(); }
+        else resetOutageForm();
     }
 
     function startEditChecklist(id) {
@@ -2092,21 +2561,31 @@
         document.getElementById('chk_tanggal').value = item.tanggal || '';
         document.getElementById('chk_jam').value = item.jam || '';
         document.getElementById('chk_amf').value = item.amf || 'Manual';
-        document.getElementById('chk_aki').value = item.aki || 'Normal';
-        document.getElementById('chk_oli').value = item.oli || 'Cukup & Bersih';
-        document.getElementById('chk_radiator').value = item.radiator || 'Penuh';
+
+        document.getElementById('chk_aki').value = mapLegacyDropdownValue('aki', item.aki);
+        document.getElementById('chk_oli').value = mapLegacyDropdownValue('oli', item.oli);
+        document.getElementById('chk_radiator').value = mapLegacyDropdownValue('radiator', item.radiator);
         document.getElementById('chk_bbm').value = formatBbmCell(item.bbm) || '1/2';
         document.getElementById('chk_pemanasan').value = item.pemanasan || 'Tidak';
         toggleWaktu();
         document.getElementById('chk_waktu').value = (item.pemanasan === 'Iya' && item.waktu !== '-') ? item.waktu : '';
-        document.getElementById('chk_keterangan').value = item.keterangan || '';
 
-        if (item.keterangan && item.keterangan.trim() !== '-') {
-            const parsed = extractComponentNotesFromText(item.keterangan.trim());
-            if (isAkiIssueStatus(item.aki) && parsed.aki) lastComponentNotes.aki = parsed.aki;
-            if (isOliIssueStatus(item.oli) && parsed.oli) lastComponentNotes.oli = parsed.oli;
-            if (isRadiatorIssueStatus(item.radiator) && parsed.radiator) lastComponentNotes.radiator = parsed.radiator;
-        }
+        const breakdown = getItemNoteBreakdown(item);
+        const parsed = parseKeteranganFields(item.keterangan);
+
+        const akiIssueObj = breakdown.issueNotes.find(n => n.label === 'Aki');
+        const oliIssueObj = breakdown.issueNotes.find(n => n.label === 'Oli Mesin');
+        const radIssueObj = breakdown.issueNotes.find(n => n.label === 'Air Radiator');
+
+        document.getElementById('chk_note_aki').value = akiIssueObj ? akiIssueObj.note : (parsed.aki || '');
+        document.getElementById('chk_note_oli').value = oliIssueObj ? oliIssueObj.note : (parsed.oli || '');
+        document.getElementById('chk_note_radiator').value = radIssueObj ? radIssueObj.note : (parsed.radiator || '');
+        document.getElementById('chk_keterangan').value = breakdown.optionalNote || '';
+
+        if (akiIssueObj && akiIssueObj.note) lastComponentNotes.aki = akiIssueObj.note;
+        if (oliIssueObj && oliIssueObj.note) lastComponentNotes.oli = oliIssueObj.note;
+        if (radIssueObj && radIssueObj.note) lastComponentNotes.radiator = radIssueObj.note;
+
         handleComponentConditionChange();
 
         selectedFile.chk = null;
@@ -2133,11 +2612,14 @@
         switchMode('outage');
         editingRecord.outage = { id: item.id, oldTanggal: item.tanggal, tanggal: item.tanggal };
 
+        const parsedNotes = parseOutageNotes(item.keterangan);
+
         document.getElementById('out_tanggal').value = item.tanggal || '';
         document.getElementById('out_jamPadam').value = item.jamPadam || '';
         document.getElementById('out_jamNyala').value = item.jamNyala || '';
         document.getElementById('out_statusTransfer').value = item.statusTransfer || 'Start & Transfer Manual';
-        document.getElementById('out_keterangan').value = item.keterangan || '';
+        document.getElementById('out_kendala').value = parsedNotes.kendala || '';
+        document.getElementById('out_keterangan').value = parsedNotes.opsional || '';
         updateOutageDurationPreview();
 
         document.getElementById('btnSubmitOutage').innerText = "💾 Update Log Pemadaman";
@@ -2160,26 +2642,15 @@
         fetch(URL_GOOGLE_SCRIPT, {
             method: 'POST',
             mode: 'no-cors',
-            body: JSON.stringify({
-                type: type,
-                action: 'delete',
-                id: id,
-                tanggal: tanggal
-            })
+            body: JSON.stringify({ type, action: 'delete', id, tanggal })
         })
         .then(() => {
-            if (type === 'checklist' && editingRecord.checklist && String(editingRecord.checklist.id) === String(id)) {
-                resetChecklistForm();
-            }
-            if (type === 'outage' && editingRecord.outage && String(editingRecord.outage.id) === String(id)) {
-                resetOutageForm();
-            }
+            if (type === 'checklist' && editingRecord.checklist && String(editingRecord.checklist.id) === String(id)) resetChecklistForm();
+            if (type === 'outage' && editingRecord.outage && String(editingRecord.outage.id) === String(id)) resetOutageForm();
             alert("Data berhasil dihapus.");
             setTimeout(loadDataFromServer, 1500);
         })
-        .catch(() => {
-            alert("Gagal menghapus data. Cek koneksi internet.");
-        })
+        .catch(() => alert("Gagal menghapus data. Cek koneksi internet."))
         .finally(() => {
             document.getElementById('btnSubmitChecklist').disabled = false;
             document.getElementById('btnSubmitOutage').disabled = false;
@@ -2212,50 +2683,27 @@
 
         const latest = sortedAll[0];
         const alertBox = document.getElementById('alertKendala');
-        const inputKeterangan = document.getElementById('chk_keterangan');
+        const breakdown = getItemNoteBreakdown(latest);
 
-        const akiSel = document.getElementById('chk_aki');
-        const oliSel = document.getElementById('chk_oli');
-        const radSel = document.getElementById('chk_radiator');
-
-        const rawKet = latest.keterangan ? latest.keterangan.trim() : '';
-        const hasNote = rawKet !== '' && rawKet !== '-';
-
-        if (hasNote) {
-            const parsed = extractComponentNotesFromText(rawKet);
-            if (parsed.aki) lastComponentNotes.aki = parsed.aki;
-            if (parsed.oli) lastComponentNotes.oli = parsed.oli;
-            if (parsed.radiator) lastComponentNotes.radiator = parsed.radiator;
-
-            const hasComponentNotes = Boolean(parsed.aki || parsed.oli || parsed.radiator);
+        if (breakdown.hasComponentIssue) {
+            const issueHtmlList = breakdown.issueNotes.map(n => {
+                const detail = n.note ? `: ${n.note}` : '';
+                return `<li><strong>${n.label} (${n.status})</strong>${detail}</li>`;
+            }).join('');
 
             alertBox.style.display = 'block';
             alertBox.innerHTML = `
-                🚨 <strong style="font-size:16px;">KENDALA MASIH AKTIF!</strong><br>
-                <div style="margin-top:5px; font-size:13px;">Pengecekan terakhir (Tanggal ${latest.tanggal} Jam ${latest.jam}) melaporkan kendala:</div>
-                <div style="margin: 10px 0; padding: 12px; background: #fff; border-left: 4px solid #e11d48; border-radius: 6px; color: #7f1d1d; font-weight: 600; font-size:14px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-                    "${rawKet}"
-                </div>
-                <div style="font-size: 12px; color: #9f1239; margin-top:5px; background: #ffe4e6; padding: 8px; border-radius: 6px;">
-                    📝 <strong>Info:</strong> ${hasComponentNotes
-                        ? 'Catatan kendala Aki, Oli Mesin, atau Air Radiator akan tetap tersimpan selama status komponen terkait belum normal, dan otomatis bersih jika komponen diganti kembali ke Normal / Cukup / Penuh.'
-                        : 'Teks kendala ini disalin ke kolom <b>Keterangan</b>. Jika sudah diperbaiki, hapus teks sebelum menyimpan.'}
+                🚨 <strong style="font-size:15px;">KENDALA KOMPONEN MASIH AKTIF!</strong><br>
+                <div style="margin-top:5px; font-size:13px;">Pengecekan terakhir (Tanggal ${latest.tanggal} Jam ${latest.jam}) mencatat kendala pada:</div>
+                <ul style="margin: 10px 0; padding: 10px 14px 10px 28px; background: #fff; border-left: 4px solid #e11d48; border-radius: 6px; color: #7f1d1d; font-size:13.5px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                    ${issueHtmlList}
+                </ul>
+                <div style="font-size: 12px; color: #9f1239; background: #ffe4e6; padding: 8px 10px; border-radius: 6px;">
+                    📝 <strong>Info:</strong> Catatan tambahan bersifat opsional dan tidak dihitung sebagai kendala.
                 </div>
             `;
-
-            const typesCurrentlyNormal = [];
-            if (!isAkiIssueStatus(akiSel.value)) typesCurrentlyNormal.push('aki');
-            if (!isOliIssueStatus(oliSel.value)) typesCurrentlyNormal.push('oli');
-            if (!isRadiatorIssueStatus(radSel.value)) typesCurrentlyNormal.push('radiator');
-
-            inputKeterangan.value = typesCurrentlyNormal.length > 0
-                ? stripComponentSentences(rawKet, typesCurrentlyNormal)
-                : rawKet;
         } else {
             alertBox.style.display = 'none';
-            if (!isAkiIssueStatus(akiSel.value) && !isOliIssueStatus(oliSel.value) && !isRadiatorIssueStatus(radSel.value)) {
-                inputKeterangan.value = '';
-            }
         }
         handleComponentConditionChange();
     }
@@ -2268,8 +2716,7 @@
         curr.setHours(23, 59, 59, 999);
 
         const firstDayOfWeek = new Date(curr);
-        const day = curr.getDay();
-        firstDayOfWeek.setDate(curr.getDate() - day);
+        firstDayOfWeek.setDate(curr.getDate() - curr.getDay());
         firstDayOfWeek.setHours(0, 0, 0, 0);
 
         const lastDayOfWeek = new Date(firstDayOfWeek);
@@ -2339,16 +2786,14 @@
     }
 
     function renderHistory() {
-        if (currentMode === 'outage') {
-            renderOutageHistory();
-        } else {
-            renderChecklistHistory();
-        }
+        if (currentMode === 'outage') renderOutageHistory();
+        else renderChecklistHistory();
     }
 
     function renderChecklistHistory() {
         const container = document.getElementById('historyContainer');
         container.innerHTML = '';
+        photoRegistry = {};
         
         const filterBulan = document.getElementById('filterBulan').value;
         const monthLabel = getMonthLabel(filterBulan);
@@ -2380,54 +2825,70 @@
         });
 
         if (sortedData.length === 0) {
-            if (selectedDateFilter) {
-                container.innerHTML = `<p class="loading-text">Belum ada riwayat pengecekan pada tanggal <strong>${formatReadableDate(selectedDateFilter)}</strong>.</p>`;
-            } else {
-                container.innerHTML = `<p class="loading-text">Tidak ada riwayat pengecekan pada bulan ${monthLabel}.</p>`;
-            }
+            container.innerHTML = selectedDateFilter
+                ? `<p class="loading-text">Belum ada riwayat pengecekan pada tanggal <strong>${formatReadableDate(selectedDateFilter)}</strong>.</p>`
+                : `<p class="loading-text">Tidak ada riwayat pengecekan pada bulan ${monthLabel}.</p>`;
             return;
         }
 
-        sortedData.forEach(item => {
-            const akiBad = isAkiIssueStatus(item.aki);
-            const oliBad = isOliIssueStatus(item.oli);
-            const radBad = isRadiatorIssueStatus(item.radiator);
-            const hasComponentIssue = akiBad || oliBad || radBad;
+        sortedData.forEach((item, idx) => {
+            const breakdown = getItemNoteBreakdown(item);
+            const { akiBad, oliBad, radBad, hasComponentIssue, hasOptionalNote, issueNotes, optionalNote } = breakdown;
 
-            const displayKet = getEffectiveChecklistNote(item);
+            let infoKendalaHtml = '';
+            if (hasComponentIssue) {
+                const lines = issueNotes.map(n => `<div>• <strong>${n.label} (${n.status}):</strong> ${n.note || `Status ${n.status}`}</div>`).join('');
+                infoKendalaHtml = `<div class="kendala-text">🚨 <strong>Kendala Komponen:</strong>${lines}</div>`;
+            }
 
-            let infoKendala = displayKet
-                ? `<div class="kendala-text">📝 <strong>Kendala:</strong> ${displayKet}</div>`
-                : '';
-            let waktuPemanasan = item.pemanasan === 'Iya' ? `(${item.waktu || '-'} mnt)` : '';
-            
+            let infoOpsionalHtml = '';
+            if (hasOptionalNote) {
+                infoOpsionalHtml = `<div class="catatan-opsional-text">📝 <strong>Catatan Tambahan:</strong> ${optionalNote}</div>`;
+            }
+
+            const waktuPemanasan = item.pemanasan === 'Iya' ? `(${item.waktu || '-'} mnt)` : '';
             const isWarmup = item.pemanasan === 'Iya';
             const warmupNo = warmupMap.get(item.id);
 
             let cardClass = 'history-card';
-            if (hasComponentIssue || (displayKet && displayKet !== '-')) {
-                cardClass += ' component-issue-card';
-            } else if (isWarmup) {
-                cardClass += ' warmup-card';
-            }
+            if (hasComponentIssue) cardClass += ' component-issue-card';
+            else if (hasOptionalNote) cardClass += ' noted-card';
+            else if (isWarmup) cardClass += ' warmup-card';
 
             let badgeTag = '';
-            if (akiBad) badgeTag += `<span class="badge-component-issue">🔋 AKI DROP</span>`;
-            if (oliBad) badgeTag += `<span class="badge-component-issue">🛢️ OLI KURANG/KOTOR</span>`;
-            if (radBad) badgeTag += `<span class="badge-component-issue">🌡️ RADIATOR KURANG</span>`;
-            if (isWarmup) {
-                badgeTag += `<span class="badge-pemanasan">🔥 Pemanasan Ke-${warmupNo}</span>`;
-            }
+            if (akiBad) badgeTag += `<span class="badge-component-issue">🔋 AKI KENDALA</span>`;
+            if (oliBad) badgeTag += `<span class="badge-component-issue">🛢️ OLI KENDALA</span>`;
+            if (radBad) badgeTag += `<span class="badge-component-issue">🌡️ RADIATOR KENDALA</span>`;
+            if (!hasComponentIssue && hasOptionalNote) badgeTag += `<span class="badge-noted">📝 Ada Catatan</span>`;
+            if (isWarmup) badgeTag += `<span class="badge-pemanasan">🔥 Pemanasan Ke-${warmupNo}</span>`;
 
-            const akiDisplayHtml = akiBad
-                ? `<span class="component-issue-value">${item.aki} ⚠️</span>`
-                : `${item.aki}`;
-            const oliDisplayHtml = oliBad
-                ? `<span class="component-issue-value">${item.oli} ⚠️</span>`
-                : `${item.oli}`;
-            const radDisplayHtml = radBad
-                ? `<span class="component-issue-value">${item.radiator} ⚠️</span>`
-                : `${item.radiator}`;
+            const akiDisplayHtml = akiBad ? `<span class="component-issue-value">${item.aki} ⚠️</span>` : `${item.aki}`;
+            const oliDisplayHtml = oliBad ? `<span class="component-issue-value">${item.oli} ⚠️</span>` : `${item.oli}`;
+            const radDisplayHtml = radBad ? `<span class="component-issue-value">${item.radiator} ⚠️</span>` : `${item.radiator}`;
+
+            let fotoHtml = '';
+            if (item.foto) {
+                const photoKey = `chk_${item.id || idx}_${idx}`;
+                const safeJam = String(item.jam || '').replace(/[^0-9]/g, '') || '0000';
+                const ext = String(item.foto).includes('image/png') ? 'png' : 'jpg';
+                photoRegistry[photoKey] = {
+                    src: item.foto,
+                    title: `Genset 250kVA • ${item.tanggal} ${item.jam || ''} WIB`,
+                    filename: `genset-250kva-${item.tanggal}-${safeJam}.${ext}`
+                };
+                fotoHtml = `
+                    <div class="history-photo-wrap">
+                        <div class="history-photo-preview-box" onclick="openPhotoLightboxByKey('${escapeHtmlAttr(photoKey)}')" title="Klik untuk memperbesar foto">
+                            <img class="history-photo-img" src="${escapeHtmlAttr(item.foto)}" alt="Bukti Foto ${escapeHtmlAttr(item.tanggal)}">
+                            <span class="photo-zoom-hint">🔍 Klik untuk Zoom</span>
+                        </div>
+                        <div class="history-photo-toolbar">
+                            <button type="button" class="btn-photo-action" onclick="openPhotoLightboxByKey('${escapeHtmlAttr(photoKey)}')">🔍 Lihat Zoom</button>
+                            <button type="button" class="btn-photo-action download" onclick="downloadPhotoByKey('${escapeHtmlAttr(photoKey)}')">⬇️ Simpan Foto</button>
+                        </div>
+                    </div>
+                `;
+            }
 
             container.innerHTML += `
                 <div class="${cardClass}">
@@ -2446,8 +2907,9 @@
                         <div><strong>Kapasitas BBM:</strong> ${formatBbmCell(item.bbm) || '-'}</div>
                         <div><strong>Pemanasan:</strong> ${item.pemanasan} ${waktuPemanasan}</div>
                     </div>
-                    ${infoKendala}
-                    ${item.foto ? `<img src="${item.foto}" alt="Bukti Foto">` : ''}
+                    ${infoKendalaHtml}
+                    ${infoOpsionalHtml}
+                    ${fotoHtml}
                     <div class="card-actions">
                         <button type="button" class="btn-card-edit" onclick="startEditChecklist('${item.id}')">✏️ Edit</button>
                         <button type="button" class="btn-card-delete" onclick="deleteRecord('checklist', '${item.id}', '${item.tanggal}')">🗑️ Hapus</button>
@@ -2469,18 +2931,12 @@
                 if (selectedDateFilter) return item.tanggal === selectedDateFilter;
                 return true;
             })
-            .sort((a, b) => {
-                const dateTimeA = new Date(`${a.tanggal}T${a.jamPadam || '00:00'}:00`);
-                const dateTimeB = new Date(`${b.tanggal}T${b.jamPadam || '00:00'}:00`);
-                return dateTimeB - dateTimeA;
-            });
+            .sort((a, b) => new Date(`${b.tanggal}T${b.jamPadam || '00:00'}:00`) - new Date(`${a.tanggal}T${a.jamPadam || '00:00'}:00`));
 
         if (filteredData.length === 0) {
-            if (selectedDateFilter) {
-                container.innerHTML = `<p class="loading-text">Tidak ada kejadian pemadaman listrik pada tanggal <strong>${formatReadableDate(selectedDateFilter)}</strong>.</p>`;
-            } else {
-                container.innerHTML = `<p class="loading-text">Tidak ada kejadian pemadaman listrik pada bulan ${monthLabel}.</p>`;
-            }
+            container.innerHTML = selectedDateFilter
+                ? `<p class="loading-text">Tidak ada kejadian pemadaman listrik pada tanggal <strong>${formatReadableDate(selectedDateFilter)}</strong>.</p>`
+                : `<p class="loading-text">Tidak ada kejadian pemadaman listrik pada bulan ${monthLabel}.</p>`;
             return;
         }
 
@@ -2490,16 +2946,33 @@
             const durasiDisplay = formatDurationText(rawMins);
             const bbmDisplay = formatFuelEstimateText(rawMins);
 
-            const infoKendala = item.keterangan && item.keterangan !== '-'
-                ? `<div class="kendala-text">📝 <strong>Catatan / Kendala:</strong> ${item.keterangan}</div>`
+            const parsedNotes = parseOutageNotes(item.keterangan);
+            const hasKendala = hasIssueInOutageItem(item);
+            const hasOpsional = Boolean(parsedNotes.opsional);
+
+            const infoKendalaHtml = parsedNotes.kendala
+                ? `<div class="kendala-text">🚨 <strong>Kendala Saat Beban:</strong> ${parsedNotes.kendala}</div>`
                 : '';
 
+            const infoOpsionalHtml = parsedNotes.opsional
+                ? `<div class="catatan-opsional-text">📝 <strong>Catatan Tambahan:</strong> ${parsedNotes.opsional}</div>`
+                : '';
+
+            let cardClass = 'history-card outage-card';
+            let badgeTag = `<span class="badge-outage">⚡ Pemadaman PLN</span>`;
+            if (hasKendala) {
+                cardClass = 'history-card outage-issue-card';
+                badgeTag += `<span class="badge-component-issue">⚠️ Ada Kendala</span>`;
+            } else if (hasOpsional) {
+                badgeTag += `<span class="badge-noted">📝 Ada Catatan</span>`;
+            }
+
             container.innerHTML += `
-                <div class="history-card outage-card">
+                <div class="${cardClass}">
                     <div class="history-header">
                         <div>
                             <span>📅 ${item.tanggal}</span>
-                            <span class="badge-outage">⚡ Pemadaman PLN</span>
+                            ${badgeTag}
                         </div>
                         <span>⛽ BBM: ${bbmDisplay}</span>
                     </div>
@@ -2510,7 +2983,8 @@
                         <div><strong>Est. BBM (1 L/mnt):</strong> ${bbmDisplay}</div>
                         <div style="grid-column: span 2;"><strong>Transfer AMF:</strong> ${item.statusTransfer || '-'}</div>
                     </div>
-                    ${infoKendala}
+                    ${infoKendalaHtml}
+                    ${infoOpsionalHtml}
                     <div class="card-actions">
                         <button type="button" class="btn-card-edit" onclick="startEditOutage('${item.id}')">✏️ Edit</button>
                         <button type="button" class="btn-card-delete" onclick="deleteRecord('outage', '${item.id}', '${item.tanggal}')">🗑️ Hapus</button>
@@ -2526,64 +3000,30 @@
         const akiVal = document.getElementById('chk_aki').value;
         const oliVal = document.getElementById('chk_oli').value;
         const radVal = document.getElementById('chk_radiator').value;
-        const ketEl = document.getElementById('chk_keterangan');
-        let ketVal = ketEl.value.trim();
+
+        const akiNoteEl = document.getElementById('chk_note_aki');
+        const oliNoteEl = document.getElementById('chk_note_oli');
+        const radNoteEl = document.getElementById('chk_note_radiator');
+        const optNoteEl = document.getElementById('chk_keterangan');
+
+        const akiNote = akiNoteEl.value.trim();
+        const oliNote = oliNoteEl.value.trim();
+        const radNote = radNoteEl.value.trim();
+        const optNote = optNoteEl.value.trim();
 
         const akiBad = isAkiIssueStatus(akiVal);
         const oliBad = isOliIssueStatus(oliVal);
         const radBad = isRadiatorIssueStatus(radVal);
 
-        const parsed = extractComponentNotesFromText(ketVal);
+        if (akiBad && !akiNote) { alert('Status Kondisi Aki dipilih "Drop / Kendala". Wajib mengisi Catatan Kendala Aki!'); akiNoteEl.focus(); return; }
+        if (oliBad && !oliNote) { alert('Status Oli Mesin dipilih "Kurang / Kendala". Wajib mengisi Catatan Kendala Oli Mesin!'); oliNoteEl.focus(); return; }
+        if (radBad && !radNote) { alert(`Status Air Radiator dipilih "${radVal}". Wajib mengisi Catatan Kendala Air Radiator!`); radNoteEl.focus(); return; }
 
-        const missingLabels = [];
-        if (akiBad && !parsed.aki && (oliBad || radBad || !ketVal || ketVal === '-')) missingLabels.push('Aki (misal: Aki: drop tegangan 22.9 V)');
-        if (oliBad && !parsed.oli && (akiBad || radBad || !ketVal || ketVal === '-')) missingLabels.push('Oli Mesin (misal: Oli: level kurang)');
-        if (radBad && !parsed.radiator && (akiBad || oliBad || !ketVal || ketVal === '-')) missingLabels.push('Air Radiator (misal: Radiator: air berkurang)');
+        if (akiBad) lastComponentNotes.aki = akiNote;
+        if (oliBad) lastComponentNotes.oli = oliNote;
+        if (radBad) lastComponentNotes.radiator = radNote;
 
-        if ((akiBad || oliBad || radBad) && (!ketVal || ketVal === '-')) {
-            const badList = [
-                akiBad ? 'Kondisi Aki' : null,
-                oliBad ? 'Oli Mesin' : null,
-                radBad ? 'Air Radiator' : null
-            ].filter(Boolean).join(', ');
-            alert(`Status ${badList} dipilih bermasalah. Wajib masukkan catatan kondisi komponen terlebih dahulu!`);
-            ketEl.focus();
-            return;
-        }
-
-        if (missingLabels.length > 0 && [akiBad, oliBad, radBad].filter(Boolean).length > 1) {
-            alert(`Beberapa komponen dipilih bermasalah. Harap cantumkan catatan spesifik untuk masing-masing:\n- ${missingLabels.join('\n- ')}`);
-            ketEl.focus();
-            return;
-        }
-
-        if (akiBad) {
-            lastComponentNotes.aki = parsed.aki || ketVal;
-        } else if (parsed.aki) {
-            lastComponentNotes.aki = parsed.aki;
-        }
-
-        if (oliBad) {
-            lastComponentNotes.oli = parsed.oli || ketVal;
-        } else if (parsed.oli) {
-            lastComponentNotes.oli = parsed.oli;
-        }
-
-        if (radBad) {
-            lastComponentNotes.radiator = parsed.radiator || ketVal;
-        } else if (parsed.radiator) {
-            lastComponentNotes.radiator = parsed.radiator;
-        }
-
-        const toStripOnSubmit = [];
-        if (!akiBad) toStripOnSubmit.push('aki');
-        if (!oliBad) toStripOnSubmit.push('oli');
-        if (!radBad) toStripOnSubmit.push('radiator');
-
-        if (toStripOnSubmit.length > 0 && ketVal) {
-            ketVal = stripComponentSentences(ketVal, toStripOnSubmit);
-            ketEl.value = ketVal;
-        }
+        const combinedKeterangan = buildCombinedKeterangan({ akiBad, akiNote, oliBad, oliNote, radBad, radNote, optionalNote: optNote });
         
         const btn = document.getElementById('btnSubmitChecklist');
         const isEditing = Boolean(editingRecord.checklist);
@@ -2610,7 +3050,7 @@
                 bbm: document.getElementById('chk_bbm').value,
                 pemanasan: pemanasan,
                 waktu: waktu,
-                keterangan: ketVal,
+                keterangan: combinedKeterangan,
                 foto: base64Foto
             };
 
@@ -2655,6 +3095,10 @@
         const mins = computeDurationMinutes(tglVal, jamPadam, jamNyala);
         const estimasiBbm = mins !== null ? `${mins} Liter` : '-';
 
+        const kendalaVal = document.getElementById('out_kendala').value;
+        const opsionalVal = document.getElementById('out_keterangan').value;
+        const combinedOutageNotes = buildOutageKeterangan(kendalaVal, opsionalVal);
+
         const payload = {
             type: 'outage',
             action: isEditing ? 'update' : 'create',
@@ -2667,7 +3111,7 @@
             statusTransfer: document.getElementById('out_statusTransfer').value,
             bbmAwal: estimasiBbm,
             bbmAkhir: estimasiBbm,
-            keterangan: document.getElementById('out_keterangan').value,
+            keterangan: combinedOutageNotes,
             foto: ''
         };
 
@@ -2714,9 +3158,7 @@
             .filter(item => item.tanggal && item.tanggal.startsWith(filterBulan))
             .sort((a, b) => String(a.jam || '').localeCompare(String(b.jam || '')))
             .forEach(item => {
-                if (!dataByDate.has(item.tanggal)) {
-                    dataByDate.set(item.tanggal, []);
-                }
+                if (!dataByDate.has(item.tanggal)) dataByDate.set(item.tanggal, []);
                 dataByDate.get(item.tanggal).push(item);
             });
 
@@ -2730,47 +3172,31 @@
             const recordsForDay = dataByDate.get(fullDate) || [];
 
             if (recordsForDay.length === 0) {
-                tbody.innerHTML += `
-                    <tr>
-                        <td>${fullDate}</td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                `;
+                tbody.innerHTML += `<tr><td>${fullDate}</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`;
             } else {
                 recordsForDay.forEach(item => {
                     const imgTag = (item.foto && String(item.foto).startsWith('data:image')) ? `<img src="${item.foto}">` : '';
                     const waktuTeks = item.pemanasan === 'Iya' ? ` (${cleanCellText(item.waktu, '-')} mnt)` : '';
-                    const akiBad = isAkiIssueStatus(item.aki);
-                    const oliBad = isOliIssueStatus(item.oli);
-                    const radBad = isRadiatorIssueStatus(item.radiator);
-                    const ketClean = getEffectiveChecklistNote(item);
-                    const hasKendala = ketClean !== '' && ketClean !== '-';
-                    const kendalaTeks = hasKendala ? ketClean : 'Kondisi baik dan aman';
+                    const breakdown = getItemNoteBreakdown(item);
+                    const { akiBad, oliBad, radBad, hasComponentIssue, issueNotes, optionalNote } = breakdown;
 
-                    const akiTextClass = akiBad ? ' class="pdf-text-kendala"' : '';
-                    const oliTextClass = oliBad ? ' class="pdf-text-kendala"' : '';
-                    const radTextClass = radBad ? ' class="pdf-text-kendala"' : '';
-                    const ketTextClass = hasKendala ? ' class="pdf-text-kendala"' : '';
+                    const printNotes = [];
+                    issueNotes.forEach(n => printNotes.push(`${n.label}: ${n.note || n.status}`));
+                    if (optionalNote) printNotes.push(optionalNote);
+
+                    const kendalaTeks = printNotes.length > 0 ? printNotes.join('; ') : 'Kondisi baik dan aman';
 
                     tbody.innerHTML += `
                         <tr>
                             <td>${cleanCellText(item.tanggal, fullDate)}</td>
                             <td>${cleanCellText(item.jam, '')}</td>
                             <td>${cleanCellText(item.amf, '')}</td>
-                            <td${akiTextClass}>${cleanCellText(item.aki, '')}</td>
-                            <td${oliTextClass}>${cleanCellText(item.oli, '')}</td>
-                            <td${radTextClass}>${cleanCellText(item.radiator, '')}</td>
+                            <td${akiBad ? ' class="pdf-text-kendala"' : ''}>${cleanCellText(item.aki, '')}</td>
+                            <td${oliBad ? ' class="pdf-text-kendala"' : ''}>${cleanCellText(item.oli, '')}</td>
+                            <td${radBad ? ' class="pdf-text-kendala"' : ''}>${cleanCellText(item.radiator, '')}</td>
                             <td>${formatBbmCell(item.bbm)}</td>
                             <td>${cleanCellText(item.pemanasan, '')}${waktuTeks}</td>
-                            <td${ketTextClass}>${kendalaTeks}</td>
+                            <td${hasComponentIssue ? ' class="pdf-text-kendala"' : ''}>${kendalaTeks}</td>
                             <td>${imgTag}</td>
                         </tr>
                     `;
@@ -2793,10 +3219,13 @@
                 const rawMins = computed !== null ? computed : item.durasiMenit;
                 const durasiTeks = formatDurationText(rawMins);
                 const bbmTeks = formatFuelEstimateText(rawMins);
-                const ketClean = cleanCellText(item.keterangan, '');
-                const hasOutNote = ketClean !== '' && ketClean !== '-';
-                const ketTeks = hasOutNote ? ketClean : 'Operasi normal';
-                const ketTextClass = hasOutNote ? ' class="pdf-text-kendala"' : '';
+                const parsedNotes = parseOutageNotes(item.keterangan);
+                const hasKendala = hasIssueInOutageItem(item);
+
+                const printParts = [];
+                if (parsedNotes.kendala) printParts.push(`Kendala: ${parsedNotes.kendala}`);
+                if (parsedNotes.opsional) printParts.push(`Catatan: ${parsedNotes.opsional}`);
+                const ketTeks = printParts.length > 0 ? printParts.join('; ') : 'Operasi normal';
 
                 outageBody.innerHTML += `
                     <tr>
@@ -2806,7 +3235,7 @@
                         <td>${durasiTeks}</td>
                         <td>${bbmTeks}</td>
                         <td>${cleanCellText(item.statusTransfer, '-')}</td>
-                        <td${ketTextClass}>${ketTeks}</td>
+                        <td${hasKendala ? ' class="pdf-text-kendala"' : ''}>${ketTeks}</td>
                     </tr>
                 `;
             });
