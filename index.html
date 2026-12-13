@@ -905,8 +905,7 @@
             display: inline-block;
         }
 
-        /* Wrapper Foto di Kartu Riwayat (Zoom + Download) */
-        .history-photo-wrap {
+        .history-photo-box {
             margin-top: 14px;
             background: #f8fafc;
             border: 1.5px solid var(--border-light);
@@ -914,56 +913,33 @@
             padding: 10px;
         }
 
-        .history-photo-preview-box {
-            position: relative;
-            cursor: zoom-in;
-            border-radius: 10px;
-            overflow: hidden;
-            background: #0f172a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .history-card img.history-photo-img { 
+        .history-card img.history-photo-thumb { 
             width: 100%;
             max-width: 100%; 
             height: auto; 
             border-radius: 10px; 
-            margin-top: 0;
             max-height: 240px; 
             object-fit: contain;
-            border: none;
+            border: 1px solid #cbd5e1;
+            cursor: zoom-in;
+            background: #ffffff;
             display: block;
-            transition: transform 0.2s ease;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
-        .history-photo-preview-box:hover img.history-photo-img {
-            transform: scale(1.015);
+        .history-card img.history-photo-thumb:hover {
+            transform: scale(1.01);
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
         }
 
-        .photo-zoom-hint {
-            position: absolute;
-            right: 8px;
-            bottom: 8px;
-            background: rgba(15, 23, 42, 0.78);
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 999px;
-            backdrop-filter: blur(4px);
-            pointer-events: none;
-        }
-
-        .history-photo-toolbar {
+        .photo-action-bar {
             display: flex;
             gap: 8px;
             margin-top: 10px;
             flex-wrap: wrap;
         }
 
-        .btn-photo-action {
+        .btn-photo-view, .btn-photo-save {
             flex: 1;
             min-width: 120px;
             padding: 8px 12px;
@@ -971,139 +947,109 @@
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
-            border: 1px solid #93c5fd;
-            background: #eff6ff;
-            color: var(--blue-navy);
-            transition: all 0.18s ease;
+            transition: all 0.2s ease;
+            border: none;
         }
 
-        .btn-photo-action:hover {
+        .btn-photo-view {
+            background: #eff6ff;
+            color: #1e3a8a;
+            border: 1px solid #93c5fd;
+        }
+
+        .btn-photo-view:hover {
             background: #dbeafe;
         }
 
-        .btn-photo-action.download {
+        .btn-photo-save {
             background: #ecfdf5;
-            color: #047857;
-            border-color: #6ee7b7;
+            color: #065f46;
+            border: 1px solid #34d399;
         }
 
-        .btn-photo-action.download:hover {
+        .btn-photo-save:hover {
             background: #d1fae5;
         }
 
-        /* Modal Lightbox Zoom & Download */
-        .lightbox-overlay {
+        /* Lightbox Modal Foto */
+        .photo-modal {
+            display: none;
             position: fixed;
             inset: 0;
-            background: rgba(2, 6, 23, 0.92);
+            background: rgba(15, 23, 42, 0.88);
             z-index: 9999;
-            display: none;
-            flex-direction: column;
-            padding: 14px;
-            backdrop-filter: blur(6px);
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
         }
 
-        .lightbox-overlay.open {
+        .photo-modal.open {
             display: flex;
         }
 
-        .lightbox-topbar {
+        .photo-modal-card {
+            background: #ffffff;
+            border-radius: 16px;
+            max-width: 820px;
+            width: 100%;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+            border: 2px solid #3b82f6;
+        }
+
+        .photo-modal-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            background: rgba(15, 23, 42, 0.88);
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            border-radius: 14px;
-            padding: 10px 14px;
-            color: #ffffff;
-        }
-
-        .lightbox-title {
-            font-size: 13px;
+            gap: 12px;
+            padding: 12px 16px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13.5px;
             font-weight: 700;
-            color: #e2e8f0;
+            color: var(--blue-navy);
         }
 
-        .lightbox-controls {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .lb-btn {
-            padding: 7px 11px;
+        .photo-modal-close {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
             border-radius: 8px;
-            border: 1px solid rgba(148, 163, 184, 0.35);
-            background: #1e293b;
-            color: #f8fafc;
-            font-size: 12px;
-            font-weight: 700;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: 800;
             cursor: pointer;
-            transition: all 0.15s ease;
         }
 
-        .lb-btn:hover {
-            background: #334155;
-        }
-
-        .lb-btn.download {
-            background: #059669;
-            border-color: #10b981;
-            color: #ffffff;
-        }
-
-        .lb-btn.download:hover {
-            background: #047857;
-        }
-
-        .lb-btn.close {
-            background: #dc2626;
-            border-color: #ef4444;
-            color: #ffffff;
-        }
-
-        .lb-btn.close:hover {
-            background: #b91c1c;
-        }
-
-        .lightbox-stage {
-            flex: 1;
-            position: relative;
-            overflow: hidden;
+        .photo-modal-body {
+            padding: 16px;
+            background: #0f172a;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-top: 10px;
-            border-radius: 14px;
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            background: rgba(15, 23, 42, 0.55);
-            touch-action: none;
+            overflow: auto;
+            flex: 1;
         }
 
-        .lightbox-img {
-            max-width: 95%;
-            max-height: 85vh;
+        .photo-modal-body img {
+            max-width: 100%;
+            max-height: 68vh;
             object-fit: contain;
             border-radius: 8px;
-            user-select: none;
-            -webkit-user-drag: none;
-            cursor: grab;
-            transition: transform 0.08s ease-out;
         }
 
-        .lightbox-img.dragging {
-            cursor: grabbing;
-            transition: none;
-        }
-
-        .lightbox-footer-hint {
-            text-align: center;
-            color: #cbd5e1;
-            font-size: 11.5px;
-            margin-top: 8px;
+        .photo-modal-footer {
+            padding: 12px 16px;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
         }
 
         .history-header { 
@@ -1248,7 +1194,7 @@
                 margin: 0 !important;
                 height: auto !important;
             }
-            .container, .lightbox-overlay { display: none !important; }
+            .container, .photo-modal { display: none !important; }
             #printArea { display: block !important; width: 100% !important; }
             #printArea table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 8px; table-layout: fixed; }
             #printArea th, #printArea td {
@@ -1552,22 +1498,20 @@
     </div>
 </div>
 
-<!-- MODAL LIGHTBOX ZOOM & DOWNLOAD FOTO -->
-<div class="lightbox-overlay" id="photoLightbox" onclick="handleLightboxBackdropClick(event)">
-    <div class="lightbox-topbar">
-        <div class="lightbox-title" id="lightboxTitle">🖼️ Bukti Foto</div>
-        <div class="lightbox-controls">
-            <button type="button" class="lb-btn" onclick="zoomLightbox(-0.5)">➖</button>
-            <button type="button" class="lb-btn" id="lightboxZoomLabel" onclick="resetLightboxZoom()">100%</button>
-            <button type="button" class="lb-btn" onclick="zoomLightbox(0.5)">➕</button>
-            <button type="button" class="lb-btn download" onclick="downloadCurrentLightboxPhoto()">⬇️ Simpan Foto</button>
-            <button type="button" class="lb-btn close" onclick="closePhotoLightbox()">✖ Tutup</button>
+<!-- MODAL LIHAT FOTO FULLSCREEN -->
+<div class="photo-modal" id="photoModal" onclick="handleModalBackdropClick(event)">
+    <div class="photo-modal-card">
+        <div class="photo-modal-header">
+            <span id="photoModalTitle">🖼️ Bukti Foto Pengecekan</span>
+            <button type="button" class="photo-modal-close" onclick="closePhotoModal()">✕ Tutup</button>
+        </div>
+        <div class="photo-modal-body">
+            <img id="photoModalImg" src="" alt="Preview Foto Ukuran Penuh">
+        </div>
+        <div class="photo-modal-footer">
+            <button type="button" class="btn-photo-save" id="photoModalDownloadBtn" onclick="downloadModalPhoto()">⬇️ Simpan / Download Foto</button>
         </div>
     </div>
-    <div class="lightbox-stage" id="lightboxStage" onwheel="handleLightboxWheel(event)">
-        <img id="lightboxImg" class="lightbox-img" alt="Preview Foto Zoom" ondblclick="toggleLightboxDoubleZoom()" onpointerdown="startLightboxDrag(event)" onpointermove="moveLightboxDrag(event)" onpointerup="endLightboxDrag()" onpointercancel="endLightboxDrag()">
-    </div>
-    <div class="lightbox-footer-hint">Klik 2x foto atau scroll untuk zoom • Geser saat di-zoom • Tekan ESC untuk menutup</div>
 </div>
 
 <div id="printArea">
@@ -1632,6 +1576,8 @@
     let checklistData = [];
     let outageData = [];
     let selectedDateFilter = null;
+    let photoRegistry = new Map();
+    let activeModalPhotoKey = null;
     let lastComponentNotes = {
         aki: '',
         oli: '',
@@ -1641,180 +1587,83 @@
     let selectedFile = { chk: null };
     let editingRecord = { checklist: null, outage: null };
 
-    // State Lightbox Zoom & Drag
-    let photoRegistry = {};
-    let lightboxState = {
-        src: '',
-        filename: 'foto-genset.jpg',
-        scale: 1,
-        translateX: 0,
-        translateY: 0,
-        dragging: false,
-        startX: 0,
-        startY: 0
-    };
-
-    function escapeHtmlAttr(str) {
-        return String(str || '')
-            .replace(/&/g, '&amp;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
+    function registerPhotoEntry(id, tanggal, jam, src) {
+        const cleanSrc = String(src || '').trim();
+        if (!cleanSrc) return '';
+        const key = String(id || `${tanggal}-${jam}`);
+        photoRegistry.set(key, {
+            src: cleanSrc,
+            tanggal: tanggal || '',
+            jam: jam || ''
+        });
+        return key;
     }
 
-    function openPhotoLightboxByKey(key) {
-        const entry = photoRegistry[key];
+    function openPhotoModal(key) {
+        const entry = photoRegistry.get(String(key));
         if (!entry || !entry.src) return;
-        openPhotoLightbox(entry.src, entry.title, entry.filename);
+        activeModalPhotoKey = String(key);
+        document.getElementById('photoModalTitle').innerText = `🖼️ Bukti Foto — ${entry.tanggal || '-'} (${entry.jam || '-'} WIB)`;
+        document.getElementById('photoModalImg').src = entry.src;
+        document.getElementById('photoModal').classList.add('open');
     }
 
-    function openPhotoLightbox(src, title = 'Bukti Foto', filename = 'foto-genset.jpg') {
-        lightboxState.src = src;
-        lightboxState.filename = filename;
-        lightboxState.scale = 1;
-        lightboxState.translateX = 0;
-        lightboxState.translateY = 0;
-        lightboxState.dragging = false;
-
-        const img = document.getElementById('lightboxImg');
-        img.src = src;
-        img.classList.remove('dragging');
-        applyLightboxTransform();
-
-        document.getElementById('lightboxTitle').innerText = `🖼️ ${title}`;
-        document.getElementById('photoLightbox').classList.add('open');
-        document.body.style.overflow = 'hidden';
+    function closePhotoModal() {
+        document.getElementById('photoModal').classList.remove('open');
+        activeModalPhotoKey = null;
     }
 
-    function closePhotoLightbox() {
-        document.getElementById('photoLightbox').classList.remove('open');
-        document.body.style.overflow = '';
-        lightboxState.dragging = false;
-    }
-
-    function handleLightboxBackdropClick(e) {
-        if (e.target && e.target.id === 'photoLightbox') {
-            closePhotoLightbox();
+    function handleModalBackdropClick(event) {
+        if (event.target && event.target.id === 'photoModal') {
+            closePhotoModal();
         }
     }
 
-    function applyLightboxTransform() {
-        const img = document.getElementById('lightboxImg');
-        img.style.transform = `translate(${lightboxState.translateX}px, ${lightboxState.translateY}px) scale(${lightboxState.scale})`;
-        document.getElementById('lightboxZoomLabel').innerText = `${Math.round(lightboxState.scale * 100)}%`;
-    }
+    function downloadPhotoByKey(key) {
+        const entry = photoRegistry.get(String(key));
+        if (!entry || !entry.src) return;
 
-    function zoomLightbox(delta) {
-        const nextScale = Math.min(4, Math.max(1, Number((lightboxState.scale + delta).toFixed(2))));
-        lightboxState.scale = nextScale;
-        if (nextScale === 1) {
-            lightboxState.translateX = 0;
-            lightboxState.translateY = 0;
+        const safeDate = String(entry.tanggal || 'genset').replace(/[^0-9-]/g, '');
+        const safeTime = String(entry.jam || '').replace(/[^0-9]/g, '');
+        const filename = `Genset-250kVA-${safeDate}${safeTime ? '-' + safeTime : ''}.jpg`;
+
+        if (entry.src.startsWith('data:image')) {
+            const link = document.createElement('a');
+            link.href = entry.src;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            return;
         }
-        applyLightboxTransform();
+
+        fetch(entry.src)
+            .then(res => {
+                if (!res.ok) throw new Error('Network error');
+                return res.blob();
+            })
+            .then(blob => {
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+            })
+            .catch(() => {
+                window.open(entry.src, '_blank', 'noopener,noreferrer');
+            });
     }
 
-    function resetLightboxZoom() {
-        lightboxState.scale = 1;
-        lightboxState.translateX = 0;
-        lightboxState.translateY = 0;
-        applyLightboxTransform();
-    }
-
-    function toggleLightboxDoubleZoom() {
-        if (lightboxState.scale > 1) {
-            resetLightboxZoom();
-        } else {
-            lightboxState.scale = 2;
-            applyLightboxTransform();
-        }
-    }
-
-    function handleLightboxWheel(e) {
-        e.preventDefault();
-        const delta = e.deltaY < 0 ? 0.35 : -0.35;
-        zoomLightbox(delta);
-    }
-
-    function startLightboxDrag(e) {
-        if (lightboxState.scale <= 1) return;
-        lightboxState.dragging = true;
-        lightboxState.startX = e.clientX - lightboxState.translateX;
-        lightboxState.startY = e.clientY - lightboxState.translateY;
-        document.getElementById('lightboxImg').classList.add('dragging');
-    }
-
-    function moveLightboxDrag(e) {
-        if (!lightboxState.dragging) return;
-        lightboxState.translateX = e.clientX - lightboxState.startX;
-        lightboxState.translateY = e.clientY - lightboxState.startY;
-        applyLightboxTransform();
-    }
-
-    function endLightboxDrag() {
-        lightboxState.dragging = false;
-        document.getElementById('lightboxImg').classList.remove('dragging');
+    function downloadModalPhoto() {
+        if (activeModalPhotoKey) downloadPhotoByKey(activeModalPhotoKey);
     }
 
     document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && document.getElementById('photoLightbox').classList.contains('open')) {
-            closePhotoLightbox();
-        }
+        if (e.key === 'Escape') closePhotoModal();
     });
-
-    function downloadPhotoByKey(key) {
-        const entry = photoRegistry[key];
-        if (!entry || !entry.src) return;
-        downloadImageSource(entry.src, entry.filename);
-    }
-
-    function downloadCurrentLightboxPhoto() {
-        if (!lightboxState.src) return;
-        downloadImageSource(lightboxState.src, lightboxState.filename);
-    }
-
-    function downloadImageSource(src, filename = 'foto-genset.jpg') {
-        try {
-            if (String(src).startsWith('data:')) {
-                const a = document.createElement('a');
-                a.href = src;
-                a.download = filename;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                return;
-            }
-
-            fetch(src, { mode: 'cors' })
-                .then(res => {
-                    if (!res.ok) throw new Error('Network response not ok');
-                    return res.blob();
-                })
-                .then(blob => {
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = filename;
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    setTimeout(() => URL.revokeObjectURL(url), 1500);
-                })
-                .catch(() => {
-                    const a = document.createElement('a');
-                    a.href = src;
-                    a.target = '_blank';
-                    a.rel = 'noopener noreferrer';
-                    a.download = filename;
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                });
-        } catch (err) {
-            window.open(src, '_blank', 'noopener,noreferrer');
-        }
-    }
 
     function isAkiIssueStatus(val) {
         const s = String(val || '').toLowerCase();
@@ -2240,6 +2089,7 @@
             return;
         }
 
+        // Kalender Pengecekan Harian
         legendEl.innerHTML = `
             <span class="legend-item"><span class="legend-dot checked"></span> Sudah Dicek</span>
             <span class="legend-item"><span class="legend-dot noted"></span> Ada Catatan</span>
@@ -2793,7 +2643,7 @@
     function renderChecklistHistory() {
         const container = document.getElementById('historyContainer');
         container.innerHTML = '';
-        photoRegistry = {};
+        photoRegistry.clear();
         
         const filterBulan = document.getElementById('filterBulan').value;
         const monthLabel = getMonthLabel(filterBulan);
@@ -2831,7 +2681,7 @@
             return;
         }
 
-        sortedData.forEach((item, idx) => {
+        sortedData.forEach(item => {
             const breakdown = getItemNoteBreakdown(item);
             const { akiBad, oliBad, radBad, hasComponentIssue, hasOptionalNote, issueNotes, optionalNote } = breakdown;
 
@@ -2866,29 +2716,18 @@
             const oliDisplayHtml = oliBad ? `<span class="component-issue-value">${item.oli} ⚠️</span>` : `${item.oli}`;
             const radDisplayHtml = radBad ? `<span class="component-issue-value">${item.radiator} ⚠️</span>` : `${item.radiator}`;
 
-            let fotoHtml = '';
-            if (item.foto) {
-                const photoKey = `chk_${item.id || idx}_${idx}`;
-                const safeJam = String(item.jam || '').replace(/[^0-9]/g, '') || '0000';
-                const ext = String(item.foto).includes('image/png') ? 'png' : 'jpg';
-                photoRegistry[photoKey] = {
-                    src: item.foto,
-                    title: `Genset 250kVA • ${item.tanggal} ${item.jam || ''} WIB`,
-                    filename: `genset-250kva-${item.tanggal}-${safeJam}.${ext}`
-                };
-                fotoHtml = `
-                    <div class="history-photo-wrap">
-                        <div class="history-photo-preview-box" onclick="openPhotoLightboxByKey('${escapeHtmlAttr(photoKey)}')" title="Klik untuk memperbesar foto">
-                            <img class="history-photo-img" src="${escapeHtmlAttr(item.foto)}" alt="Bukti Foto ${escapeHtmlAttr(item.tanggal)}">
-                            <span class="photo-zoom-hint">🔍 Klik untuk Zoom</span>
-                        </div>
-                        <div class="history-photo-toolbar">
-                            <button type="button" class="btn-photo-action" onclick="openPhotoLightboxByKey('${escapeHtmlAttr(photoKey)}')">🔍 Lihat Zoom</button>
-                            <button type="button" class="btn-photo-action download" onclick="downloadPhotoByKey('${escapeHtmlAttr(photoKey)}')">⬇️ Simpan Foto</button>
+            const photoKey = registerPhotoEntry(item.id, item.tanggal, item.jam, item.foto);
+            const fotoHtml = photoKey
+                ? `
+                    <div class="history-photo-box">
+                        <img class="history-photo-thumb" src="${item.foto}" alt="Bukti Foto" onclick="openPhotoModal('${photoKey}')" title="Klik untuk melihat ukuran penuh">
+                        <div class="photo-action-bar">
+                            <button type="button" class="btn-photo-view" onclick="openPhotoModal('${photoKey}')">🔍 Lihat Foto</button>
+                            <button type="button" class="btn-photo-save" onclick="downloadPhotoByKey('${photoKey}')">⬇️ Simpan Foto</button>
                         </div>
                     </div>
-                `;
-            }
+                  `
+                : '';
 
             container.innerHTML += `
                 <div class="${cardClass}">
